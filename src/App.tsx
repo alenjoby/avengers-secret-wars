@@ -18,7 +18,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const [showIntro, setShowIntro] = useState(true);
-  const [introSound, setIntroSound] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -66,21 +65,13 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#0A0507] text-white">
-      {showIntro && (
-        <MarvelIntro
-          autoPlaySound={introSound}
-          onFinish={() => setShowIntro(false)}
-        />
-      )}
+      {showIntro && <MarvelIntro onFinish={() => setShowIntro(false)} />}
       <div className="fixed-grain" />
       <Navbar onNavigate={scrollTo} />
       <main>
         <HeroSection
           onStart={() => scrollTo('doomsday')}
-          onReplayIntro={() => {
-            setIntroSound(true);
-            setShowIntro(true);
-          }}
+          onReplayIntro={() => setShowIntro(true)}
         />
         <DoomsdayRecap />
         <DoomControlTree />

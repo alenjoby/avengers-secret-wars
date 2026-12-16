@@ -26,7 +26,8 @@ export function DedicationFooter() {
         </div>
 
         <p className="text-xs text-white/45 tracking-wide">
-          AVENGERS: SECRET WARS — Unofficial Fan Chronicle inspired by Avengers: Doomsday
+          AVENGERS: SECRET WARS — Unofficial Fan Chronicle inspired by Avengers: Doomsday · Intro
+          Fanfare inspired by Marvel Studios (Brian Tyler &amp; Michael Giacchino)
         </p>
       </div>
     </footer>
