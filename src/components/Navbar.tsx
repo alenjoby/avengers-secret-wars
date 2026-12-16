@@ -4,90 +4,113 @@ interface NavbarProps {
   onNavigate: (id: string) => void;
 }
 
-const NAV_ITEMS = [
-  { id: 'doomsday-recap', label: 'DOOMSDAY' },
-  { id: 'doom-tree', label: 'DOOM TREE' },
-  { id: 'resistance', label: 'RESISTANCE' },
-  { id: 'battleworld-atlas', label: 'BATTLEWORLD' },
-  { id: 'chronicle', label: 'THE 5 ACTS' },
-  { id: 'dedication', label: 'ALEN JOBY' },
+const LINKS = [
+  { id: 'doomsday', label: '01 · Doomsday' },
+  { id: 'doom-tree', label: '02 · Doom Tree' },
+  { id: 'story', label: '03 · The Story' },
+  { id: 'battleworld', label: '04 · Battleworld' },
+  { id: 'dedication', label: 'Alen Joby' },
 ];
 
 export function Navbar({ onNavigate }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      setProgress(pct);
-      setScrolled(window.scrollY > 60);
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const handleLink = (id: string) => {
+    setMenuOpen(false);
+    onNavigate(id);
+  };
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#070709]/85 backdrop-blur-md border-b border-[#F2EFE9]/12'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-        <button
-          onClick={() => onNavigate('hero')}
-          className="flex items-center gap-3 group cursor-pointer text-left"
-        >
-          <span className="inline-flex items-center justify-center w-8 h-8 bg-[#E23636] text-[#F2EFE9] font-display text-xl leading-none tracking-wider">
-            A
-          </span>
-          <div className="hidden sm:block">
-            <div className="font-display text-lg tracking-widest text-[#F2EFE9] leading-none">
-              SECRET WARS
-            </div>
-            <div className="font-mono-tech text-[10px] tracking-[0.2em] text-[#D4AF37]">
-              BATTLEWORLD // 2027
-            </div>
-          </div>
-        </button>
-
-        <nav className="hidden lg:flex items-center gap-6">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className="font-mono-tech text-xs tracking-[0.16em] text-[#F2EFE9]/70 hover:text-[#D4AF37] transition-colors cursor-pointer"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <span className="hidden md:inline-flex items-center gap-2 px-3 py-1 hairline-border bg-[#111115]/90 font-mono-tech text-[10px] tracking-[0.15em] text-[#32C46D]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#32C46D] animate-pulse" />
-            LIFE-RAFT SIGNAL ACTIVE
-          </span>
+    <>
+      {/* Floating Fluid Island Nav */}
+      <header className="fixed top-5 left-0 right-0 z-50 px-4 pointer-events-none">
+        <div className="mx-auto w-full max-w-4xl pointer-events-auto rounded-full bg-[#0C0C10]/80 backdrop-blur-2xl border border-white/12 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
           <button
-            onClick={() => onNavigate('chronicle')}
-            className="px-4 py-1.5 bg-[#E23636] hover:bg-[#c82828] text-[#F2EFE9] font-mono-tech text-xs tracking-[0.15em] transition-colors cursor-pointer"
+            onClick={() => handleLink('hero')}
+            className="flex items-center gap-2.5 cursor-pointer group"
           >
-            READ CHRONICLE
+            <span className="w-8 h-8 rounded-full bg-[#E23636] flex items-center justify-center font-display font-extrabold text-sm text-[#F5F2EB] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105">
+              A
+            </span>
+            <span className="font-display font-bold text-sm tracking-tight text-[#F5F2EB]">
+              SECRET WARS
+            </span>
           </button>
-        </div>
-      </div>
 
-      {/* Scroll Progress Hairline */}
-      <div className="h-[2px] w-full bg-[#F2EFE9]/10">
-        <div
-          className="h-full bg-gradient-to-r from-[#E23636] via-[#D4AF37] to-[#32C46D] transition-all duration-75"
-          style={{ width: `${progress}%` }}
-        />
+          <nav className="hidden md:flex items-center gap-6">
+            {LINKS.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => handleLink(link.id)}
+                className="text-xs font-medium text-[#F5F2EB]/70 hover:text-[#F5F2EB] transition-colors duration-300 cursor-pointer"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Mobile Hamburger Morph */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+            className="md:hidden relative w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center cursor-pointer"
+          >
+            <span
+              className={`absolute w-4 h-[1.5px] bg-[#F5F2EB] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                menuOpen ? 'rotate-45 translate-y-0' : '-translate-y-1.5'
+              }`}
+            />
+            <span
+              className={`absolute w-4 h-[1.5px] bg-[#F5F2EB] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                menuOpen ? '-rotate-45 translate-y-0' : 'translate-y-1.5'
+              }`}
+            />
+          </button>
+
+          {/* Desktop subtle progress pill */}
+          <div className="hidden md:flex items-center gap-2">
+            <div className="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#E23636] to-[#E5B94C] transition-all duration-150"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <span className="text-[11px] font-medium text-[#F5F2EB]/60 tabular-nums">
+              {Math.round(progress)}%
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Fullscreen Overlay */}
+      <div
+        className={`fixed inset-0 z-40 bg-[#050507]/95 backdrop-blur-3xl flex flex-col items-center justify-center gap-7 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] md:hidden ${
+          menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        {LINKS.map((link, idx) => (
+          <button
+            key={link.id}
+            onClick={() => handleLink(link.id)}
+            style={{ transitionDelay: menuOpen ? `${idx * 60}ms` : '0ms' }}
+            className={`font-display text-3xl font-bold text-[#F5F2EB] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer ${
+              menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+            }`}
+          >
+            {link.label}
+          </button>
+        ))}
       </div>
-    </header>
+    </>
   );
 }

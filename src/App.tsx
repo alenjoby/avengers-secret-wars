@@ -6,10 +6,8 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DoomsdayRecap } from './components/DoomsdayRecap';
 import { DoomControlTree } from './components/DoomControlTree';
-import { ResistanceMatrix } from './components/ResistanceMatrix';
-import { BattleworldAtlas } from './components/BattleworldAtlas';
-import { ChronicleActs } from './components/ChronicleActs';
-import { PostCreditsSection } from './components/PostCreditsSection';
+import { StoryChronicle } from './components/StoryChronicle';
+import { BattleworldShowcase } from './components/BattleworldShowcase';
 import { DedicationFooter } from './components/DedicationFooter';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,25 +15,42 @@ gsap.registerPlugin(ScrollTrigger);
 export function App() {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       smoothWheel: true,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    const ticker = (time: number) => {
+    const tick = (time: number) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(ticker);
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    });
+
     return () => {
-      gsap.ticker.remove(ticker);
+      ctx.revert();
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
 
-  const scrollToSection = (id: string) => {
+  const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -43,16 +58,15 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070709] text-[#F2EFE9]">
-      <Navbar onNavigate={scrollToSection} />
+    <div className="min-h-screen bg-[#050507] text-[#F5F2EB]">
+      <div className="fixed-grain" />
+      <Navbar onNavigate={scrollTo} />
       <main>
-        <HeroSection onExplore={scrollToSection} />
+        <HeroSection onStart={() => scrollTo('doomsday')} />
         <DoomsdayRecap />
         <DoomControlTree />
-        <ResistanceMatrix />
-        <BattleworldAtlas />
-        <ChronicleActs />
-        <PostCreditsSection />
+        <StoryChronicle />
+        <BattleworldShowcase />
       </main>
       <DedicationFooter />
     </div>

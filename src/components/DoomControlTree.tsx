@@ -1,219 +1,161 @@
 import { useState } from 'react';
-import { DOOM_CONTROL_TREE, type DoomNode } from '../data/secretWarsData';
-import { Crown, Flame, Lock, Shield, Sparkles, Zap } from 'lucide-react';
+import { DOOM_CONTROL_TREE, type DoomControlNode } from '../data/secretWarsData';
+import { Crown, Flame, Sparkles } from 'lucide-react';
 
 export function DoomControlTree() {
-  const [selectedId, setSelectedId] = useState<string>('god-emperor-doom');
-  const [rebellionMode, setRebellionMode] = useState(false);
+  const [selectedId, setSelectedId] = useState<string>('doom');
+  const [broken, setBroken] = useState(false);
 
-  const selectedNode: DoomNode =
+  const selected: DoomControlNode =
     DOOM_CONTROL_TREE.find((n) => n.id === selectedId) ?? DOOM_CONTROL_TREE[0];
 
-  const tier1 = DOOM_CONTROL_TREE.filter((n) => n.tier === 'EMPEROR');
-  const tier2 = DOOM_CONTROL_TREE.filter((n) => n.tier === 'ANCHOR' || n.tier === 'ENFORCER');
-  const tier3 = DOOM_CONTROL_TREE.filter((n) => n.tier === 'BARON' || n.tier === 'ASSET');
+  const emperor = DOOM_CONTROL_TREE.filter((n) => n.tier === 'EMPEROR');
+  const innerCircle = DOOM_CONTROL_TREE.filter((n) => n.tier === 'INNER_CIRCLE');
+  const domainRulers = DOOM_CONTROL_TREE.filter((n) => n.tier === 'DOMAIN_RULER');
 
-  const getEffectiveControl = (node: DoomNode) => {
-    if (!rebellionMode) return node.controlPct;
-    if (node.id === 'god-emperor-doom') return 38;
-    if (node.id === 'franklin-anchor') return 10;
-    if (node.id === 'sheriff-strange') return 0;
-    if (node.id === 'baron-talokan' || node.id === 'baron-deadlands') return 0;
-    return Math.max(12, Math.floor(node.controlPct * 0.35));
+  const getPct = (node: DoomControlNode) => {
+    if (!broken) return node.controlPct;
+    if (node.id === 'doom') return 35;
+    if (node.id === 'strange' || node.id === 'deadlands') return 0;
+    return Math.max(10, Math.floor(node.controlPct * 0.25));
   };
 
-  const getAccentBorder = (accent: DoomNode['accent'], isSelected: boolean) => {
-    if (rebellionMode) {
-      return isSelected
-        ? 'border-[#E23636] bg-[#E23636]/15 shadow-[0_0_24px_rgba(226,54,54,0.2)]'
-        : 'border-[#E23636]/40 bg-[#111115] hover:border-[#E23636]';
-    }
-    switch (accent) {
-      case 'emerald':
-        return isSelected
-          ? 'border-[#32C46D] bg-[#1F8A4C]/15 shadow-[0_0_24px_rgba(50,196,109,0.2)]'
-          : 'border-[#32C46D]/35 bg-[#111115] hover:border-[#32C46D]';
-      case 'gold':
-        return isSelected
-          ? 'border-[#D4AF37] bg-[#D4AF37]/15 shadow-[0_0_24px_rgba(212,175,55,0.2)]'
-          : 'border-[#D4AF37]/35 bg-[#111115] hover:border-[#D4AF37]';
-      case 'crimson':
-        return isSelected
-          ? 'border-[#E23636] bg-[#E23636]/15 shadow-[0_0_24px_rgba(226,54,54,0.2)]'
-          : 'border-[#E23636]/35 bg-[#111115] hover:border-[#E23636]';
-      case 'cyan':
-        return isSelected
-          ? 'border-[#38BDF8] bg-[#38BDF8]/15 shadow-[0_0_24px_rgba(56,189,248,0.2)]'
-          : 'border-[#38BDF8]/35 bg-[#111115] hover:border-[#38BDF8]';
-    }
-  };
-
-  const renderNodeCard = (node: DoomNode) => {
+  const renderNode = (node: DoomControlNode) => {
     const isSelected = node.id === selectedId;
-    const pct = getEffectiveControl(node);
+    const pct = getPct(node);
+
     return (
       <button
         key={node.id}
         onClick={() => setSelectedId(node.id)}
-        className={`w-full text-left p-4 border transition-all duration-300 cursor-pointer ${getAccentBorder(
-          node.accent,
+        className={`w-full text-left rounded-2xl p-4 border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer ${
           isSelected
-        )}`}
+            ? broken
+              ? 'bg-[#E23636]/15 border-[#E23636] shadow-[0_0_30px_rgba(226,54,54,0.2)]'
+              : 'bg-[#2ECC71]/12 border-[#2ECC71] shadow-[0_0_30px_rgba(46,204,113,0.18)]'
+            : 'bg-[#0C0C10] border-white/10 hover:border-white/25'
+        }`}
       >
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#F2EFE9]/60">
-            {node.tier}
+          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E5B94C]">
+            {node.domain}
           </span>
           <span
-            className={`font-mono-tech text-[10px] font-bold px-2 py-0.5 ${
-              rebellionMode
-                ? 'bg-[#E23636]/20 text-[#E23636]'
-                : 'bg-[#32C46D]/15 text-[#32C46D]'
+            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+              broken ? 'bg-[#E23636]/20 text-[#E23636]' : 'bg-[#2ECC71]/15 text-[#2ECC71]'
             }`}
           >
-            {pct}% CTRL
+            {pct}% Control
           </span>
         </div>
-        <div className="font-display text-2xl leading-tight text-[#F2EFE9]">{node.name}</div>
-        <div className="text-xs text-[#D4AF37] mt-0.5">{node.title}</div>
+        <div className="font-display font-bold text-lg text-[#F5F2EB]">{node.name}</div>
+        <div className="text-xs text-[#F5F2EB]/60 mt-0.5">{node.role}</div>
       </button>
     );
   };
 
   return (
-    <section id="doom-tree" className="relative py-24 md:py-32 bg-[#070709] border-b border-[#F2EFE9]/10">
-      <div className="max-w-7xl mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div>
-            <div className="font-mono-tech text-xs tracking-[0.22em] text-[#32C46D] mb-3 flex items-center gap-2">
-              <Crown className="w-4 h-4" />
-              YGGDRASIL THRONE HIERARCHY // THE DOOM TREE
-            </div>
-            <h2 className="font-display text-[clamp(2.8rem,6.5vw,5.2rem)] leading-[0.9] text-[#F2EFE9]">
-              WHO SERVES GOD EMPEROR DOOM
+    <section id="doom-tree" className="py-24 md:py-36 bg-[#07070A]">
+      <div className="max-w-6xl mx-auto px-5 md:px-10">
+        {/* Clear Header + Action */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-up">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#2ECC71]/10 border border-[#2ECC71]/30 text-[11px] uppercase tracking-[0.2em] font-medium text-[#2ECC71] mb-4">
+              <Crown className="w-3.5 h-3.5 stroke-[1.75]" />
+              Part 02 · The Doom Control Tree
+            </span>
+            <h2 className="font-display font-bold text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02] text-[#F5F2EB] mb-3">
+              Who Is Under Doom’s Control
             </h2>
+            <p className="text-base text-[#F5F2EB]/70">
+              Click any character or faction in the tree below to read how God Emperor Doom keeps
+              them bound—and how they break free in <em>Secret Wars</em>.
+            </p>
           </div>
 
           <button
-            onClick={() => setRebellionMode(!rebellionMode)}
-            className={`inline-flex items-center gap-2.5 px-5 py-3 font-mono-tech text-xs tracking-[0.16em] border transition-all cursor-pointer ${
-              rebellionMode
-                ? 'bg-[#E23636] border-[#E23636] text-[#F2EFE9]'
-                : 'bg-[#111115] border-[#D4AF37]/40 text-[#D4AF37] hover:border-[#D4AF37]'
+            onClick={() => setBroken(!broken)}
+            className={`self-start lg:self-auto inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer ${
+              broken
+                ? 'bg-[#E23636] border-[#E23636] text-[#F5F2EB]'
+                : 'bg-white/5 border-white/15 text-[#E5B94C] hover:border-[#E5B94C]'
             }`}
           >
-            {rebellionMode ? <Flame className="w-4 h-4" /> : <Zap className="w-4 h-4" />}
-            {rebellionMode ? 'ACT IV: FRACTURE ACTIVE (RESET)' : 'SIMULATE ACT IV: BREAK DOOM’S CONTROL'}
+            <Flame className="w-4 h-4 stroke-[1.75]" />
+            {broken ? 'Reset to Battleworld Start' : 'See What Happens When Control Breaks'}
           </button>
         </div>
 
-        {/* Tree + Tactical Dossier Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Interactive Visual Node Tree */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Tier 1: Emperor */}
-            <div className="max-w-md mx-auto">
-              {tier1.map(renderNodeCard)}
-            </div>
+          {/* Left: Visual Tree */}
+          <div className="lg:col-span-7 space-y-5 reveal-up">
+            <div className="max-w-sm mx-auto">{emperor.map(renderNode)}</div>
 
-            {/* Connector Trunk */}
             <div className="flex justify-center">
-              <div
-                className={`w-px h-8 transition-colors ${
-                  rebellionMode ? 'bg-[#E23636]' : 'bg-[#32C46D]/60'
-                }`}
-              />
+              <div className={`w-px h-7 ${broken ? 'bg-[#E23636]/70' : 'bg-[#2ECC71]/50'}`} />
             </div>
 
-            {/* Horizontal Branch Bar */}
-            <div className="relative">
-              <div
-                className={`hidden md:block absolute top-0 left-[16%] right-[16%] h-px transition-colors ${
-                  rebellionMode ? 'bg-[#E23636]/70' : 'bg-[#32C46D]/50'
-                }`}
-              />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                {tier2.map(renderNodeCard)}
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              {innerCircle.map(renderNode)}
             </div>
 
-            {/* Connector Trunk 2 */}
             <div className="flex justify-center">
-              <div
-                className={`w-px h-8 transition-colors ${
-                  rebellionMode ? 'bg-[#E23636]/60' : 'bg-[#D4AF37]/45'
-                }`}
-              />
+              <div className={`w-px h-7 ${broken ? 'bg-[#E23636]/60' : 'bg-[#E5B94C]/40'}`} />
             </div>
 
-            {/* Tier 3: Barons & Assets */}
-            <div className="relative">
-              <div
-                className={`hidden md:block absolute top-0 left-[16%] right-[16%] h-px transition-colors ${
-                  rebellionMode ? 'bg-[#E23636]/60' : 'bg-[#D4AF37]/40'
-                }`}
-              />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                {tier3.map(renderNodeCard)}
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {domainRulers.map(renderNode)}
             </div>
           </div>
 
-          {/* Right: Selected Node Tactical Dossier */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 p-7 bg-[#111115] hairline-border">
-            <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#F2EFE9]/10">
-              <span className="font-mono-tech text-xs tracking-[0.2em] text-[#D4AF37]">
-                DOSSIER // {selectedNode.tier}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[#F2EFE9]/70">
-                <Lock className="w-3.5 h-3.5 text-[#32C46D]" />
-                {rebellionMode ? 'COMPROMISED' : selectedNode.status}
-              </span>
-            </div>
-
-            <h3 className="font-display text-4xl text-[#F2EFE9] leading-none mb-1">
-              {selectedNode.name}
-            </h3>
-            <p className="font-editorial italic text-xl text-[#D4AF37] mb-6">
-              {selectedNode.title} — {selectedNode.domain}
-            </p>
-
-            {/* Control Meter */}
-            <div className="mb-6">
-              <div className="flex justify-between font-mono-tech text-xs mb-2">
-                <span className="text-[#F2EFE9]/60">DOOM NEURAL / COSMIC CONTROL</span>
-                <span className={rebellionMode ? 'text-[#E23636]' : 'text-[#32C46D]'}>
-                  {getEffectiveControl(selectedNode)}%
+          {/* Right: Double-Bezel Detail Card */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 bezel-outer reveal-up">
+            <div className="bezel-inner p-7 md:p-8">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#E5B94C]">
+                  Character Dossier
+                </span>
+                <span className="text-xs font-semibold text-[#2ECC71]">
+                  {getPct(selected)}% Under Doom
                 </span>
               </div>
-              <div className="h-2 w-full bg-[#070709] overflow-hidden">
+
+              <h3 className="font-display font-bold text-3xl text-[#F5F2EB] mb-1">
+                {selected.name}
+              </h3>
+              <p className="font-editorial italic text-xl text-[#E5B94C] mb-6">
+                {selected.role} · {selected.domain}
+              </p>
+
+              {/* Progress Bar */}
+              <div className="h-2 w-full rounded-full bg-white/8 overflow-hidden mb-7">
                 <div
-                  className={`h-full transition-all duration-500 ${
-                    rebellionMode ? 'bg-[#E23636]' : 'bg-[#32C46D]'
+                  className={`h-full rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    broken ? 'bg-[#E23636]' : 'bg-[#2ECC71]'
                   }`}
-                  style={{ width: `${getEffectiveControl(selectedNode)}%` }}
+                  style={{ width: `${getPct(selected)}%` }}
                 />
               </div>
-            </div>
 
-            <div className="space-y-5">
-              <div>
-                <div className="font-mono-tech text-[11px] tracking-[0.18em] text-[#F2EFE9]/55 mb-1.5 flex items-center gap-2">
-                  <Shield className="w-3.5 h-3.5 text-[#32C46D]" />
-                  HOW DOOM HOLDS POWER
+              <div className="space-y-5">
+                <div>
+                  <h4 className="text-xs uppercase tracking-[0.15em] font-semibold text-[#F5F2EB]/55 mb-1.5">
+                    How Doom Controls Them
+                  </h4>
+                  <p className="text-sm text-[#F5F2EB]/85 leading-relaxed">
+                    {selected.howDoomControlsThem}
+                  </p>
                 </div>
-                <p className="text-sm text-[#F2EFE9]/85 leading-relaxed">{selectedNode.leverage}</p>
-              </div>
 
-              <div className="p-4 bg-[#070709] border-l-2 border-[#E23636]">
-                <div className="font-mono-tech text-[11px] tracking-[0.18em] text-[#E23636] mb-1.5 flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  PREDICTED SECRET WARS TURNING POINT
+                <div className="rounded-2xl p-4 bg-[#E23636]/10 border border-[#E23636]/25">
+                  <h4 className="text-xs uppercase tracking-[0.15em] font-semibold text-[#E23636] mb-1.5 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" />
+                    How They Break Free in Secret Wars
+                  </h4>
+                  <p className="text-sm text-[#F5F2EB]/90 leading-relaxed">
+                    {selected.howTheyBreakFree}
+                  </p>
                 </div>
-                <p className="text-sm text-[#F2EFE9]/90 leading-relaxed">
-                  {selectedNode.secretWarsTwist}
-                </p>
               </div>
             </div>
           </div>
