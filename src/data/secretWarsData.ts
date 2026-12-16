@@ -285,7 +285,7 @@ export const SECRET_WARS_CHAPTERS: StoryChapter[] = [
     number: 'CHAPTER II',
     title: 'The Underground Rebellion & The Three Spider-Men',
     subtitle: 'Across the Savage Land and Battleworld’s stitched New York, lost allies reunite.',
-    image: '/avengers-secret-wars/images/savage-land.jpg',
+    image: '/avengers-secret-wars/images/spider-trio.jpg',
     whyThisHappens: {
       mcuReference: 'Spider-Man: No Way Home + Doomsday Post-Credits + Ant-Man & The Wasp',
       reasoning:
@@ -306,7 +306,7 @@ export const SECRET_WARS_CHAPTERS: StoryChapter[] = [
     number: 'CHAPTER III',
     title: 'Valhalla’s Answer & The Siege of Castle Doom',
     subtitle: 'Thor’s Odinforce returns from Valhalla as Avengers, X-Men, and Fantastic Four charge together.',
-    image: '/avengers-secret-wars/images/doomstadt-war.jpg',
+    image: '/avengers-secret-wars/images/thor-valhalla.jpg',
     whyThisHappens: {
       mcuReference: 'Thor: Love and Thunder (Valhalla) + Doomsday (Thor’s Evaporation)',
       reasoning:
