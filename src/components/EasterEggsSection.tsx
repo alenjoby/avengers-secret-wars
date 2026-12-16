@@ -32,7 +32,7 @@ export function EasterEggsSection() {
         <div className="max-w-3xl mb-12 reveal-up">
           <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#F0B90B]/15 border border-[#F0B90B]/40 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#F0B90B] mb-4">
             <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" />
-            Part 05 · Marvel Fan Vault &amp; Post-Credits
+            Part 06 · Marvel Fan Vault &amp; Post-Credits
           </span>
           <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[1.02] text-white mb-4">
             Comic Parallels &amp; Post-Credits

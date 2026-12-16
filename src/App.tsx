@@ -7,8 +7,8 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DoomsdayRecap } from './components/DoomsdayRecap';
 import { DoomControlTree } from './components/DoomControlTree';
-import { CharacterFateLedger } from './components/CharacterFateLedger';
 import { StoryChronicle } from './components/StoryChronicle';
+import { CharacterFateLedger } from './components/CharacterFateLedger';
 import { BattleworldShowcase } from './components/BattleworldShowcase';
 import { RealitySlider } from './components/RealitySlider';
 import { EasterEggsSection } from './components/EasterEggsSection';
@@ -75,8 +75,8 @@ export function App() {
         />
         <DoomsdayRecap />
         <DoomControlTree />
+        <StoryChronicle onJumpToFate={(charId) => scrollTo(charId ? `fate-${charId}` : 'fate-ledger')} />
         <CharacterFateLedger />
-        <StoryChronicle />
         <BattleworldShowcase />
         <RealitySlider />
         <EasterEggsSection />
