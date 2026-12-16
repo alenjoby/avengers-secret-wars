@@ -1,18 +1,23 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MarvelIntro } from './components/MarvelIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DoomsdayRecap } from './components/DoomsdayRecap';
 import { DoomControlTree } from './components/DoomControlTree';
 import { StoryChronicle } from './components/StoryChronicle';
 import { BattleworldShowcase } from './components/BattleworldShowcase';
+import { RealitySlider } from './components/RealitySlider';
+import { EasterEggsSection } from './components/EasterEggsSection';
 import { DedicationFooter } from './components/DedicationFooter';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
+  const [showIntro, setShowIntro] = useState(true);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
@@ -30,13 +35,13 @@ export function App() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
         gsap.from(el, {
-          y: 36,
+          y: 32,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.85,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 88%',
             once: true,
           },
         });
@@ -58,15 +63,21 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050507] text-[#F5F2EB]">
+    <div className="min-h-screen bg-[#0A0507] text-white">
+      {showIntro && <MarvelIntro onFinish={() => setShowIntro(false)} />}
       <div className="fixed-grain" />
       <Navbar onNavigate={scrollTo} />
       <main>
-        <HeroSection onStart={() => scrollTo('doomsday')} />
+        <HeroSection
+          onStart={() => scrollTo('doomsday')}
+          onReplayIntro={() => setShowIntro(true)}
+        />
         <DoomsdayRecap />
         <DoomControlTree />
         <StoryChronicle />
         <BattleworldShowcase />
+        <RealitySlider />
+        <EasterEggsSection />
       </main>
       <DedicationFooter />
     </div>

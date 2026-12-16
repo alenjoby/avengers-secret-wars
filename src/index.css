@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #050507;
-  --bg-elevated: #0C0C10;
-  --ink-ivory: #F5F2EB;
-  --marvel-red: #E23636;
+  --bg-theater: #0A0507;
+  --bg-card: #140A0E;
+  --ink-white: #FFFFFF;
+  --ink-soft: #F7F3F4;
+  --marvel-red: #ED1D24;
+  --marvel-red-deep: #8B080D;
+  --marvel-gold: #F0B90B;
   --doom-emerald: #2ECC71;
-  --battleworld-gold: #E5B94C;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-void);
-    color: var(--ink-ivory);
+    background-color: var(--bg-theater);
+    color: var(--ink-white);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
-    background-color: var(--bg-void);
-    color: var(--ink-ivory);
+    background-color: var(--bg-theater);
+    color: var(--ink-white);
   }
 }
 
@@ -32,7 +35,18 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
-/* Fixed subtle film grain overlay */
+/* Authentic Marvel Studios Red Box Lockup */
+.marvel-box {
+  background-color: #ED1D24;
+  color: #FFFFFF;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 30px rgba(237, 29, 36, 0.4);
+}
+
+/* Fixed subtle theater grain overlay */
 .fixed-grain {
   position: fixed;
   inset: 0;
@@ -43,24 +57,36 @@
   background-size: 18px 18px;
 }
 
-/* Double-bezel machined hardware card */
+/* Double-bezel machined hardware card in Marvel Theater tones */
 .bezel-outer {
   padding: 0.375rem;
-  border-radius: 1.75rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.5rem;
+  background: rgba(237, 29, 36, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1),
     border-color 0.5s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+@media (min-width: 768px) {
+  .bezel-outer {
+    border-radius: 1.75rem;
+  }
+}
+
 .bezel-outer:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(237, 29, 36, 0.45);
 }
 
 .bezel-inner {
-  border-radius: calc(1.75rem - 0.375rem);
-  background: #0C0C10;
+  border-radius: calc(1.5rem - 0.375rem);
+  background: #140A0E;
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 768px) {
+  .bezel-inner {
+    border-radius: calc(1.75rem - 0.375rem);
+  }
 }
 
 /* Custom smooth scrollbar */
@@ -68,12 +94,12 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #0A0507;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E23636;
+  background: #ED1D24;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E5B94C;
+  background: #F0B90B;
 }
