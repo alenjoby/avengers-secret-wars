@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, Play } from 'lucide-react';
+import { MarvelLogo } from './MarvelLogo';
 
 interface HeroSectionProps {
   onStart: () => void;
@@ -24,7 +25,6 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
       });
     }, heroRef);
 
-    // Only attach pointer magnetic effect on non-touch fine pointers
     if (window.matchMedia('(pointer: coarse)').matches) {
       return () => ctx.revert();
     }
@@ -43,10 +43,10 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
       const rect = wrapper.getBoundingClientRect();
       const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-      xFront(dx * 20);
-      yFront(dy * 12);
-      xBack(dx * -10);
-      yBack(dy * -6);
+      xFront(dx * 16);
+      yFront(dy * 10);
+      xBack(dx * -8);
+      yBack(dy * -5);
     };
 
     const onLeave = () => {
@@ -80,23 +80,18 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0507]/95 via-[#0A0507]/45 to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        {/* Authentic Marvel Studios Lockup */}
-        <div className="hero-reveal flex flex-wrap items-center gap-3 mb-5">
-          <span className="marvel-box px-3.5 py-1 text-xs sm:text-sm rounded-sm">
-            MARVEL
-          </span>
-          <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-bold text-[#F0B90B]">
-            STUDIOS · FAN CHRONICLE
-          </span>
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
+        {/* Authentic Marvel Studios Vector Logo */}
+        <div className="hero-reveal mb-6">
+          <MarvelLogo size="sm" showStudios />
         </div>
 
-        {/* Magnetic Dual-Layer Title (Mobile-safe clamp) */}
-        <div ref={titleWrapperRef} className="hero-reveal relative mb-6 sm:mb-8 select-none">
+        {/* Magnetic Dual-Layer Title (Reduced clamp so AVENGERS never touches screen edge) */}
+        <div ref={titleWrapperRef} className="hero-reveal relative mb-6 sm:mb-8 select-none max-w-full">
           <h1
             ref={backTitleRef}
             aria-hidden="true"
-            className="font-display font-extrabold text-[clamp(2.5rem,11vw,7.8rem)] leading-[0.88] uppercase text-[#ED1D24]/30 pointer-events-none"
+            className="font-display font-extrabold text-[clamp(2rem,8.2vw,6.2rem)] leading-[0.9] uppercase text-[#ED1D24]/30 pointer-events-none"
           >
             AVENGERS:
             <br />
@@ -104,7 +99,7 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
           </h1>
           <h1
             ref={frontTitleRef}
-            className="font-display font-extrabold text-[clamp(2.5rem,11vw,7.8rem)] leading-[0.88] uppercase text-white absolute inset-0"
+            className="font-display font-extrabold text-[clamp(2rem,8.2vw,6.2rem)] leading-[0.9] uppercase text-white absolute inset-0"
           >
             <span className="text-[#ED1D24]">AVENGERS:</span>
             <br />
@@ -117,7 +112,7 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
           <p className="font-editorial italic text-lg sm:text-xl md:text-2xl text-white/85 max-w-2xl leading-relaxed">
             Continuing straight from{' '}
             <span className="text-white not-italic font-semibold">Avengers: Doomsday</span>. Explore
-            Doom’s Control Tree, read the complete 5-chapter story, and reset the multiverse.
+            Doom’s Control Tree, every character’s fate, and the complete 5-chapter story.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -126,7 +121,7 @@ export function HeroSection({ onStart, onReplayIntro }: HeroSectionProps) {
               className="inline-flex items-center gap-2 rounded-full px-5 py-3 bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-all cursor-pointer min-h-[44px]"
             >
               <Play className="w-3.5 h-3.5 fill-white" />
-              Replay Marvel Intro
+              Replay Intro with BGM
             </button>
 
             <button
