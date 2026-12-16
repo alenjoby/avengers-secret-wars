@@ -18,11 +18,16 @@ const INTRO_SCENES = [
 export function MarvelIntro({ onFinish }: MarvelIntroProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [stage, setStage] = useState<'flip' | 'pan' | 'lockup' | 'fade'>('flip');
-  const [needsTap, setNeedsTap] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const finishedRef = useRef(false);
 
   useEffect(() => {
+    // Preload all intro images immediately for instant frame transitions
+    INTRO_SCENES.forEach((s) => {
+      const img = new Image();
+      img.src = s.src;
+    });
+
     const finishIntro = () => {
       if (finishedRef.current) return;
       finishedRef.current = true;
@@ -37,33 +42,26 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
     };
 
     const audio = new Audio('/avengers-secret-wars/audio/marvel-intro.mp3');
+    audio.preload = 'auto';
     audio.volume = 0.9;
     audioRef.current = audio;
 
     audio.addEventListener('ended', finishIntro);
 
     const tryPlay = () => {
-      audio
-        .play()
-        .then(() => {
-          setNeedsTap(false);
-        })
-        .catch(() => {
-          setNeedsTap(true);
-        });
+      audio.play().catch(() => {});
     };
 
     tryPlay();
 
-    const unlockOnGesture = () => {
+    const unlockSilently = () => {
       if (audio.paused && !finishedRef.current) {
         tryPlay();
       }
     };
-    window.addEventListener('pointerdown', unlockOnGesture, { once: true });
-    window.addEventListener('keydown', unlockOnGesture, { once: true });
+    window.addEventListener('pointerdown', unlockSilently, { once: true });
+    window.addEventListener('keydown', unlockSilently, { once: true });
 
-    // Rapid comic-book page flip for first 9s, then slower cinematic camera pans
     const fastFlip = setInterval(() => {
       setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
     }, 115);
@@ -83,12 +81,11 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
       setStage('lockup');
     }, 24000);
 
-    // Fallback aligned with 38s track length in case audio never started
     const fallbackEnd = setTimeout(finishIntro, 38200);
 
     return () => {
-      window.removeEventListener('pointerdown', unlockOnGesture);
-      window.removeEventListener('keydown', unlockOnGesture);
+      window.removeEventListener('pointerdown', unlockSilently);
+      window.removeEventListener('keydown', unlockSilently);
       audio.removeEventListener('ended', finishIntro);
       audio.pause();
       clearInterval(fastFlip);
@@ -101,7 +98,6 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
 
   const currentScene = INTRO_SCENES[sceneIndex];
 
-  // Alternate camera pan directions per scene index for Marvel Studios 3D fly-through feel
   const cameraTransform =
     stage === 'flip'
       ? 'scale-110 translate-x-0 translate-y-0'
@@ -117,25 +113,18 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
         stage === 'fade' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Dynamic Camera-Pan Scene Layer */}
       <img
         key={currentScene.src}
         src={currentScene.src}
         alt=""
         className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply transition-all duration-[2000ms] ease-out ${cameraTransform} ${
-          stage === 'flip'
-            ? 'opacity-50'
-            : stage === 'pan'
-            ? 'opacity-55'
-            : 'opacity-20'
+          stage === 'flip' ? 'opacity-50' : stage === 'pan' ? 'opacity-55' : 'opacity-20'
         }`}
       />
 
-      {/* Red Theater Vignette & Comic Halftone Sweep */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#5C0307]/95 via-transparent to-[#5C0307]/90" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(40,0,4,0.85)_100%)]" />
 
-      {/* Center Stage: Camera Pull-Back Into Real Marvel Studios Logo */}
       <div
         className={`relative z-10 text-center px-6 select-none transition-all duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           stage === 'flip'
@@ -156,17 +145,9 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
         </div>
       </div>
 
-      {/* Subtle scene caption during camera fly-through */}
       {stage === 'pan' && (
         <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 font-display text-xs tracking-[0.3em] text-white/75 uppercase">
           {currentScene.label}
-        </div>
-      )}
-
-      {/* Subtle tap prompt only if browser blocked autoplay */}
-      {needsTap && (
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 rounded-full px-4 py-1.5 bg-black/50 border border-white/25 text-[11px] tracking-wider text-white/90 uppercase whitespace-nowrap">
-          Tap anywhere for Marvel Opening Theme
         </div>
       )}
 
