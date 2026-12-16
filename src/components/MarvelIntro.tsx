@@ -7,11 +7,16 @@ interface MarvelIntroProps {
 }
 
 const INTRO_SCENES = [
+  { src: '/avengers-secret-wars/images/mcu-doomsday-ensemble.jpg', label: 'AVENGERS: DOOMSDAY' },
   { src: '/avengers-secret-wars/images/hero-battleworld.jpg', label: 'BATTLEWORLD' },
   { src: '/avengers-secret-wars/images/stark-pod.jpg', label: 'THE LIFE RAFT' },
+  { src: '/avengers-secret-wars/images/mcu-doom-ironman-split.jpg', label: 'TWO FACES OF DOOM' },
   { src: '/avengers-secret-wars/images/spider-trio.jpg', label: 'MULTIVERSAL NYC' },
+  { src: '/avengers-secret-wars/images/mcu-spiderman-ensemble.jpg', label: 'WEB OF DESTINY' },
   { src: '/avengers-secret-wars/images/savage-land.jpg', label: 'THE SAVAGE LAND' },
   { src: '/avengers-secret-wars/images/thor-valhalla.jpg', label: 'VALHALLA AWAKENS' },
+  { src: '/avengers-secret-wars/images/mcu-doom-throne.jpg', label: 'GOD EMPEROR DOOM' },
+  { src: '/avengers-secret-wars/images/mcu-ironman-doom.jpg', label: 'STARK VS. DOOM' },
   { src: '/avengers-secret-wars/images/doomstadt-war.jpg', label: 'SIEGE OF DOOMSTADT' },
   { src: '/avengers-secret-wars/images/sacred-dawn.jpg', label: 'THE SACRED DAWN' },
 ];
@@ -57,7 +62,7 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
     }, 115);
     intervalsRef.current.push(fastFlip);
 
-    // Phase 2 (8s - 24.5s): Non-repeating slow camera pan through all 7 unique artworks
+    // Phase 2 (8s - 26s): Non-repeating slow camera pan through all 12 unique artworks
     const toPan = setTimeout(() => {
       clearInterval(fastFlip);
       setStage('pan');
@@ -70,14 +75,14 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
         } else {
           clearInterval(slowPan);
         }
-      }, 2350);
+      }, 1500);
       intervalsRef.current.push(slowPan);
     }, 8000);
 
-    // Phase 3 (24.5s - 33.4s): Marvel Studios + Avengers: Secret Wars lockup
+    // Phase 3 (26s - 33.4s): Marvel Studios + Avengers: Secret Wars lockup
     const toLockup = setTimeout(() => {
       setStage('lockup');
-    }, 24500);
+    }, 26000);
 
     // Guaranteed transition to Hero right as 33.47s trimmed audio ends
     const fallbackEnd = setTimeout(finishIntro, 33600);
