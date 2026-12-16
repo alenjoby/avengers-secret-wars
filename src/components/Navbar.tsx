@@ -7,9 +7,9 @@ interface NavbarProps {
 const LINKS = [
   { id: 'doomsday', label: '01 · Doomsday' },
   { id: 'doom-tree', label: '02 · Doom Tree' },
-  { id: 'story', label: '03 · The Story' },
-  { id: 'battleworld', label: '04 · Battleworld' },
-  { id: 'easter-eggs', label: '05 · Post-Credits' },
+  { id: 'fate-ledger', label: '03 · Fates' },
+  { id: 'story', label: '04 · Story' },
+  { id: 'battleworld', label: '05 · Battleworld' },
   { id: 'dedication', label: 'Alen Joby' },
 ];
 

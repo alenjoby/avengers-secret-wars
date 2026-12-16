@@ -16,6 +16,16 @@ export interface DoomControlNode {
   howTheyBreakFree: string;
 }
 
+export interface CharacterFate {
+  id: string;
+  name: string;
+  universe: string;
+  statusAfterDoomsday: 'FALLEN' | 'ALIVE' | 'TRAPPED';
+  whatHappenedInDoomsday: string;
+  mcuLogicForSecretWars: string;
+  roleInSecretWars: string;
+}
+
 export interface StoryQuote {
   speaker: string;
   text: string;
@@ -27,6 +37,10 @@ export interface StoryChapter {
   title: string;
   subtitle: string;
   image: string;
+  whyThisHappens: {
+    mcuReference: string;
+    reasoning: string;
+  };
   paragraphs: string[];
   quote: StoryQuote;
 }
@@ -70,6 +84,105 @@ export const DOOMSDAY_REAL_EVENTS: DoomsdayEvent[] = [
   },
 ];
 
+export const CHARACTER_FATE_LEDGER: CharacterFate[] = [
+  {
+    id: 'thor',
+    name: 'Thor Odinson (Earth-616)',
+    universe: 'Earth-616 · Asgard',
+    statusAfterDoomsday: 'FALLEN',
+    whatHappenedInDoomsday:
+      'In Avengers: Doomsday, Thor confronts Victor von Doom directly at Doomstadt Tower and is overwhelmed, evaporating into pure, golden Odinforce energy.',
+    mcuLogicForSecretWars:
+      'Thor: Love and Thunder established that Valhalla is a real, physical afterlife for fallen Asgardians (where Jane Foster arrived). Furthermore, Odinforce energy cannot be destroyed—it seeks a vessel. When Battleworld stitches fragments of all realms together, Valhalla’s border collides with Doom’s domain, allowing Thor’s Odinforce spirit—guided by Jane Foster and Heimdall—to re-anchor into Battleworld.',
+    roleInSecretWars:
+      'Returns in Act III as the Rune/Odinforce-awakened Thunderer, shattering the Thor Corps’ loyalty to Doom by proving Doom murdered him.',
+  },
+  {
+    id: 'tony-variant',
+    name: 'Tony Stark (Life-Raft Survivor)',
+    universe: 'Alternate Dying Earth',
+    statusAfterDoomsday: 'ALIVE',
+    whatHappenedInDoomsday:
+      'While Earth-616 Tony Stark died in Avengers: Endgame, Doomsday’s opening escape ship carried an alternate Tony Stark out of a colliding world, crash-landing on Battleworld in the final scene.',
+    mcuLogicForSecretWars:
+      'In Doomsday, Doom reveals he has killed countless Tony Starks across the multiverse so no genius could rival him. Because this Stark escaped inside a pre-collapse ship, Doom never erased his memories—and because he shares Doom’s exact face, he is the only person who can bypass Castle Doom’s biometric defenses.',
+    roleInSecretWars:
+      'Becomes the Resistance’s chief architect, reverse-engineering Doom’s World Heart throne before sacrificing himself to stabilize the reborn Prime Earth.',
+  },
+  {
+    id: 'tobey-spiderman',
+    name: 'Peter Parker (Tobey Maguire)',
+    universe: 'Earth-96283 (Raimi-verse)',
+    statusAfterDoomsday: 'ALIVE',
+    whatHappenedInDoomsday:
+      'Not present in Doomsday’s Latveria battle, leaving his Earth-96283 vulnerable as the multiverse collapsed into Battleworld.',
+    mcuLogicForSecretWars:
+      'Spider-Man: No Way Home established a permanent multiversal bond between Tom Holland (616), Tobey Maguire, and Andrew Garfield. When Doom stitched surviving fragments of Earths into Battleworld, a patchwork Manhattan domain pulled in Tobey’s and Andrew’s New Yorks—reuniting all three Spider-Men when Tom’s Peter seeks allies.',
+    roleInSecretWars:
+      'Tobey acts as the veteran anchor for Tom Holland’s grieving 616 Peter (who breaks down seeing the Stark Variant’s face), leading the Spider-Trio infiltration of Castle Doom’s lower vaults.',
+  },
+  {
+    id: 'andrew-spiderman',
+    name: 'Peter Parker (Andrew Garfield)',
+    universe: 'Earth-120703 (Webb-verse)',
+    statusAfterDoomsday: 'ALIVE',
+    whatHappenedInDoomsday:
+      'Survives his universe’s collapse when his slice of New York is merged into Battleworld’s urban sector.',
+    mcuLogicForSecretWars:
+      'Paired with Tobey and Tom via No Way Home’s established chemistry, Andrew’s scientific mind helps Reed Richards and the Stark Variant calibrate web-based harmonic resonators to disrupt Sentinel tracking.',
+    roleInSecretWars:
+      'Teams up with Tobey and Tom to rescue trapped heroes and keep the Savage Land’s Red Hulk cavalry from overwhelming the ground flank.',
+  },
+  {
+    id: 'xavier-magneto',
+    name: 'Professor X & Magneto',
+    universe: 'Original X-Men Timeline',
+    statusAfterDoomsday: 'FALLEN',
+    whatHappenedInDoomsday:
+      'A Latverian Witch psychically infects Charles Xavier (triggering The Sentry’s rampage), and Magneto fails in a heroic last-ditch stand in Earth’s upper atmosphere as reality collapses.',
+    mcuLogicForSecretWars:
+      'Both fell defending their world in Doomsday, leaving the surviving mutants (Wolverine, Cyclops, Storm, Jean echoes) without their original founders on Battleworld. Rather than cheapening their Doomsday deaths by reviving them immediately, their sacrifice fuels Wolverine and the X-Men’s rebellion—and their legacy is restored when the new unified Earth includes Xavier’s School in the Mid-Credits.',
+    roleInSecretWars:
+      'Their Doomsday sacrifice unites the Mutant Deadlands behind Wolverine to tear down Doom’s Sentinel wall.',
+  },
+  {
+    id: 'steve-rogers',
+    name: 'Steve Rogers (Earth-828)',
+    universe: 'Earth-828 (Loki-Placed Branch)',
+    statusAfterDoomsday: 'ALIVE',
+    whatHappenedInDoomsday:
+      'Doomsday revealed Steve and Peggy Carter were living on Earth-828 via Loki’s intervention. When Earth-828 collided with Earth-616, Steve fought in the coalition and survived the transition to Battleworld.',
+    mcuLogicForSecretWars:
+      'Doctor Strange in the Multiverse of Madness established that crossing between universes causes Incursions. Steve’s life on Earth-828 gives him deep personal guilt over the collapse—driving him to become the field commander of the underground Resistance alongside the Stark Variant.',
+    roleInSecretWars:
+      'Leads the ground assault on Doomstadt and exposes Doom’s lies to the Thor Corps.',
+  },
+  {
+    id: 'reed-sue',
+    name: 'Reed Richards & Sue Storm',
+    universe: 'Fantastic Four (Earth-828)',
+    statusAfterDoomsday: 'ALIVE',
+    whatHappenedInDoomsday:
+      'Reed’s multiversal tech was hijacked by Victor von Doom at Doomstadt Tower, while Sue fought alongside Thor and Steve before Doom forged Battleworld.',
+    mcuLogicForSecretWars:
+      'In Marvel Comics’ Secret Wars (2015), Reed Richards is Doom’s true ideological foil—not just because of intellect, but because Victor’s hatred of Reed drove him to prove he could rule reality better than Reed could save it.',
+    roleInSecretWars:
+      'Sue shields the strike team and breaks the Latverian Witches’ hold on The Sentry; Reed confronts Victor at the World Heart and forces him to admit the truth.',
+  },
+  {
+    id: 'scott-sentry',
+    name: 'Scott Lang & The Sentry',
+    universe: 'Earth-616',
+    statusAfterDoomsday: 'TRAPPED',
+    whatHappenedInDoomsday:
+      'Scott Lang was frozen/incapacitated during Doom’s victory, while The Sentry’s mind was corrupted by the Latverian Witch’s psychic chain reaction.',
+    mcuLogicForSecretWars:
+      'Freeing Scott Lang restores Pym-particle tech (critical for shrinking and smuggling the Stark Variant’s arc-core inside Castle Doom), while Sue Storm and mutant telepaths cleansing Sentry’s mind removes Doom’s deadliest weapon.',
+    roleInSecretWars:
+      'Scott executes the Pym-particle infiltration; a freed Sentry turns his golden power against Doom’s citadel.',
+  },
+];
+
 export const DOOM_CONTROL_TREE: DoomControlNode[] = [
   {
     id: 'doom',
@@ -105,7 +218,7 @@ export const DOOM_CONTROL_TREE: DoomControlNode[] = [
     howDoomControlsThem:
       'Memory-altered variants of Asgardians and armored Sentinels patrol the sky-walls between domains, told that Doom is the savior who rescued them from the Incursions.',
     howTheyBreakFree:
-      'When Steve Rogers and the surviving heroes reveal how Earth-616’s Thor evaporated fighting Doom’s betrayal, the loyal warriors turn their lightning against Doomstadt.',
+      'When Steve Rogers and a Valhalla-returned Thor reveal how Earth-616’s Thor evaporated fighting Doom’s betrayal, the loyal warriors turn their lightning against Doomstadt.',
   },
   {
     id: 'strange',
@@ -152,6 +265,11 @@ export const SECRET_WARS_CHAPTERS: StoryChapter[] = [
     title: 'The Ghost Who Fell From the Sky',
     subtitle: 'The escape ship from Doomsday’s opening opens its hatch—and Tony Stark steps onto Battleworld.',
     image: '/avengers-secret-wars/images/stark-pod.jpg',
+    whyThisHappens: {
+      mcuReference: 'Avengers: Doomsday (Opening & Ending) + Secret Wars (2015) #1',
+      reasoning:
+        'Doomsday explicitly opens with an escape ship fleeing a dying Earth and ends with that exact ship crashing on Battleworld, revealing an alternate Tony Stark. Because Doom bragged about killing countless Starks across the multiverse, this un-erased Stark Variant is the natural catalyst—mirroring the "Life Raft" survivors of Hickman’s comics.',
+    },
     paragraphs: [
       'Ash and red mist swirl around a smoking crater at the edge of Battleworld. The escape ship that fled a dying Earth in the opening minutes of Avengers: Doomsday lies half-buried in shattered stone. Inside, emergency power flickers to life, and the pilot—an alternate-universe Tony Stark who survived the death of his own world—pushes open the scorched hatch.',
       'He expects Manhattan. Instead, he sees a sky stitched together from broken moons and a colossal iron spire glowing emerald in the distance. Before his suit can finish scanning the atmosphere, survivors emerge from the smoke: Reed Richards, Sue Storm, and a battle-worn Steve Rogers who escaped the collapse of Earth-828.',
@@ -165,43 +283,58 @@ export const SECRET_WARS_CHAPTERS: StoryChapter[] = [
   {
     id: 'chapter-2',
     number: 'CHAPTER II',
-    title: 'The Underground Rebellion',
-    subtitle: 'Through the Savage Land and beneath the Shield Wall, the lost heroes reunite.',
+    title: 'The Underground Rebellion & The Three Spider-Men',
+    subtitle: 'Across the Savage Land and Battleworld’s stitched New York, lost allies reunite.',
     image: '/avengers-secret-wars/images/savage-land.jpg',
+    whyThisHappens: {
+      mcuReference: 'Spider-Man: No Way Home + Doomsday Post-Credits + Ant-Man & The Wasp',
+      reasoning:
+        'Battleworld is a patchwork of surviving reality fragments. Because No Way Home already bonded Tom Holland, Tobey Maguire, and Andrew Garfield’s Spider-Men, their stitched New York sectors naturally converge. Freeing frozen Scott Lang gives the team Pym-Particle infiltration tech, while Doom’s Savage Land Red Hulks (shown in Doomsday’s post-credits) become a weapon the rebels turn against him.',
+    },
     paragraphs: [
-      'To bring down Doomstadt, the small band of survivors needs an army. Guided in secret by Stephen Strange, they slip into the Savage Land—where armored Red Hulk gladiators ride thunderous dinosaurs through volcanic jungles—and rescue trapped allies frozen since the final Incursion.',
-      'Deep beneath the Mutant Deadlands, Shuri’s Wakandans and Namor’s Talokanil have carved hidden tunnels linking the fractured domains. There, Peter Parker meets the Stark Variant for the first time since losing his own mentor, while Wolverine and the surviving X-Men sharpen their claws for payback against Doom’s Sentinel legions.',
-      'With Reed Richards’ multiversal equations and Tony’s pre-collapse Stark tech, the Resistance discovers the secret of Battleworld: Doom’s throne isn’t powered by magic alone—it is anchored to the captured World Heart and the fractured mind of The Sentry.',
+      'To bring down Doomstadt, the small band of survivors needs an army. Guided in secret by Stephen Strange, they slip through Battleworld’s patchwork borders into a fractured Manhattan where Earth-616’s Peter Parker reunites with Tobey Maguire and Andrew Garfield’s Spider-Men. Seeing the Stark Variant’s face hits 616 Peter like lightning—and Tobey steps forward as the steady older brother to keep him grounded.',
+      'Meanwhile, Wakandan and Talokanil stealth vessels tunnel beneath the Sentinel-patrolled Shield Wall, freeing Scott Lang from stasis and uniting Wolverine’s surviving X-Men—still grieving the deaths of Professor X and Magneto in Doomsday.',
+      'In the volcanic Savage Land, where Red Hulk gladiators ride armored dinosaurs, Tony Variant and Wolverine hijack the arena’s dampening towers. With Reed Richards’ equations and Pym-shrunk arc-cores, they discover Doom’s secret: Battleworld is anchored to the captured World Heart and the corrupted mind of The Sentry.',
     ],
     quote: {
-      speaker: 'Steve Rogers',
-      text: '“Doom told everyone on this planet that he saved them. Tonight, we remind them what it actually cost.”',
+      speaker: 'Peter Parker (Tobey Maguire)',
+      text: '“We’ve each lost people we couldn’t save. That’s why we’re still standing here—so this time, nobody else gets left behind.”',
     },
   },
   {
     id: 'chapter-3',
     number: 'CHAPTER III',
-    title: 'The Siege of Castle Doom',
-    subtitle: 'Avengers, X-Men, and Fantastic Four charge together as Battleworld’s walls shatter.',
+    title: 'Valhalla’s Answer & The Siege of Castle Doom',
+    subtitle: 'Thor’s Odinforce returns from Valhalla as Avengers, X-Men, and Fantastic Four charge together.',
     image: '/avengers-secret-wars/images/doomstadt-war.jpg',
+    whyThisHappens: {
+      mcuReference: 'Thor: Love and Thunder (Valhalla) + Doomsday (Thor’s Evaporation)',
+      reasoning:
+        'Thor didn’t die to a normal blade in Doomsday—he evaporated into pure Odinforce energy. Since Love and Thunder proved Valhalla is a real realm for fallen Asgardians, Battleworld’s stitching of realms pulls Valhalla’s border close enough for Thor’s Odinforce spirit to return—delivering the exact emotional proof needed to break the Thor Corps’ loyalty.',
+    },
     paragraphs: [
-      'The sky over Doomstadt tears open. From the south, Red Hulk warlords break free of Doom’s arena and smash through the outer iron gates. Overhead, Wakandan flyers, Spider-Men swinging between floating debris, and X-Men tear through the resurrected Sentinels.',
-      'At the center of the storm, Steve Rogers confronts Doom’s Thor Corps and reveals how Earth-616’s Thor evaporated defending reality from Victor’s betrayal. Shaken by the truth, half the Thunderers turn their hammers toward Castle Doom, blasting open the citadel’s emerald shields.',
-      'Inside the Latverian sanctum, Sue Storm projects a blinding invisible forcefield to shield the strike team from the Latverian Witches while freeing The Sentry’s mind from Doom’s hex. For the first time since Doomsday, the unstoppable God Emperor is forced onto the defensive.',
+      'The sky over Doomstadt tears open. Red Hulk warlords break free of Doom’s arena and smash through the outer iron gates. Overhead, Wakandan flyers, the three Spider-Men swinging between floating debris, and Wolverine’s X-Men tear through the resurrected Sentinels.',
+      'At the center of the storm, Steve Rogers faces Doom’s Thor Corps—and the sky splits with golden Valhalla lightning. Thor Odinson descends, reformed from the raw Odinforce energy that evaporated in Doomsday, bearing the truth of Victor’s betrayal. Shaken to their core, half the Thunderers turn their hammers toward Castle Doom.',
+      'Inside the Latverian sanctum, Scott Lang shrinks the strike team past Doom’s biometric shields while Sue Storm projects a blinding forcefield against the Latverian Witches—entering The Sentry’s fractured mind and freeing Bob Reynolds from Doom’s hex.',
     ],
     quote: {
-      speaker: 'Sue Storm',
-      text: '“You took our worlds, Victor. You took our friends. You don’t get to keep tomorrow.”',
+      speaker: 'Thor Odinson',
+      text: '“You wore a mortal’s face and struck down a god in the dark, Doom. Now answer to the thunder you stole!”',
     },
   },
   {
     id: 'chapter-4',
     number: 'CHAPTER IV',
     title: 'Two Faces, One Throne',
-    subtitle: 'Tony Stark and Reed Richards face God Emperor Doom at the heart of the World Tree.',
+    subtitle: 'Tony Stark and Reed Richards face God Emperor Doom at the heart of the World Heart.',
     image: '/avengers-secret-wars/images/hero-battleworld.jpg',
+    whyThisHappens: {
+      mcuReference: 'Secret Wars (2015) #9 + Multiverse of Madness + Avengers: Endgame',
+      reasoning:
+        'In Hickman’s Secret Wars, the climax isn’t won by brute force—it’s won by Reed Richards exposing Doom’s deepest insecurity. Pairing Reed’s ideological confrontation with the Stark Variant physically matching Doom (mirroring Endgame’s "I am Iron Man" emotional weight) resolves both the Fantastic Four rivalry and the RDJ-Stark/Doom duality.',
+    },
     paragraphs: [
-      'High above the burning plains, inside a throne room woven from cosmic roots and World Heart energy, Tony Stark steps face-to-face with Victor von Doom. Seeing his own face twisted by scarred arrogance, Tony unleashes an overcharged arc-reactor surge built from Stark Solutions’ life-raft core.',
+      'High above the burning plains, inside a throne room woven from World Heart energy, Tony Stark steps face-to-face with Victor von Doom. Seeing his own face twisted by scarred arrogance, Tony unleashes an overcharged arc-reactor surge built from his escape ship’s core.',
       'While Tony pushes Doom to his physical limit, Reed Richards reaches the World Heart itself. Doom tries to crush them both, insisting that only his iron rule keeps Battleworld from dissolving into nothingness. Reed refuses to back down—forcing Victor to face the one truth he has hidden from himself since Latveria.',
       'Doom never wanted to save the multiverse. He only wanted to prove he could rule what was left of it. As Doom’s grip on the World Heart falters, his emerald armor cracks—and Victor finally admits that Reed would have built a better world.',
     ],
@@ -216,9 +349,14 @@ export const SECRET_WARS_CHAPTERS: StoryChapter[] = [
     title: 'The Sacred Dawn',
     subtitle: 'Battleworld dissolves into stardust—giving birth to one unified MCU Earth.',
     image: '/avengers-secret-wars/images/sacred-dawn.jpg',
+    whyThisHappens: {
+      mcuReference: 'Loki Season 2 (Loom / Yggdrasil) + MCU Phase 7 Soft-Reset',
+      reasoning:
+        'Loki Season 2 showed that infinite branches collapse without a living anchor, and Doomsday proved separate timelines inevitably collide in Incursions. The only permanent solution in MCU lore is weaving the surviving realities—Avengers, Fantastic Four, and X-Men—into one single, cohesive Earth.',
+    },
     paragraphs: [
       'As Castle Doom crumbles, Battleworld’s 14 stitched domains begin to peel apart. Rather than letting reality vanish, Reed Richards, Stephen Strange, and the Stark Variant channel the World Heart’s final burst of energy—weaving the shattered fragments of Earth-616, Earth-828, and the mutant timelines into one single, cohesive Earth.',
-      'Tony Stark stays inside the core long enough to stabilize the rebirth, giving his new allies one final nod before fading into golden light—mirroring the sacrifice of the Tony who started it all.',
+      'Tony Stark stays inside the core long enough to stabilize the rebirth, giving Peter Parker and Steve Rogers one final nod before fading into golden light—mirroring the sacrifice of the Tony who started it all.',
       'When the light clears, Battleworld is gone. Above a quiet, unified Manhattan, the Baxter Building, Avengers Tower, and a reborn Xavier’s School share the same blue sky. The Multiverse Saga is over. A new era has begun.',
     ],
     quote: {

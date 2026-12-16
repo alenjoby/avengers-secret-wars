@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DoomsdayRecap } from './components/DoomsdayRecap';
 import { DoomControlTree } from './components/DoomControlTree';
+import { CharacterFateLedger } from './components/CharacterFateLedger';
 import { StoryChronicle } from './components/StoryChronicle';
 import { BattleworldShowcase } from './components/BattleworldShowcase';
 import { RealitySlider } from './components/RealitySlider';
@@ -74,6 +75,7 @@ export function App() {
         />
         <DoomsdayRecap />
         <DoomControlTree />
+        <CharacterFateLedger />
         <StoryChronicle />
         <BattleworldShowcase />
         <RealitySlider />

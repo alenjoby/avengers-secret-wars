@@ -1,5 +1,5 @@
 import { SECRET_WARS_CHAPTERS } from '../data/secretWarsData';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Link2 } from 'lucide-react';
 
 export function StoryChronicle() {
   return (
@@ -8,14 +8,16 @@ export function StoryChronicle() {
         <div className="max-w-3xl mb-14 reveal-up">
           <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#ED1D24]/15 border border-[#ED1D24]/40 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#ED1D24] mb-4">
             <BookOpen className="w-3.5 h-3.5 stroke-[1.75]" />
-            Part 03 · The Full Story
+            Part 03 · The Full Story &amp; Continuity Proof
           </span>
           <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[1.02] text-white mb-4">
             Avengers: Secret Wars — The Story
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-white/75 leading-relaxed">
-            Read straight down from Chapter I to Chapter V—the complete predicted story of how the
-            surviving heroes tear down Battleworld and forge a new universe.
+            Every chapter below explains both <strong>what happens</strong> and{' '}
+            <strong>why it is the logical continuation</strong> of <em>Avengers: Doomsday</em>,{' '}
+            <em>Loki</em>, <em>No Way Home</em>, <em>Love and Thunder</em>, and{' '}
+            <em>Multiverse of Madness</em>.
           </p>
         </div>
 
@@ -45,6 +47,17 @@ export function StoryChronicle() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#140A0E] via-transparent to-transparent opacity-60" />
                   </div>
                 </div>
+              </div>
+
+              {/* Why This Happens: MCU Continuity Justification */}
+              <div className="mb-7 rounded-2xl p-5 sm:p-6 bg-[#140A0E] border border-[#F0B90B]/30 max-w-3xl">
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-bold text-[#F0B90B] mb-2">
+                  <Link2 className="w-3.5 h-3.5" />
+                  Why This Happens · {chapter.whyThisHappens.mcuReference}
+                </div>
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                  {chapter.whyThisHappens.reasoning}
+                </p>
               </div>
 
               <div className="space-y-5 text-base sm:text-lg text-white/85 leading-[1.8] max-w-3xl">

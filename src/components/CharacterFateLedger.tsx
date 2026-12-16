@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { CHARACTER_FATE_LEDGER, type CharacterFate } from '../data/secretWarsData';
+import { CheckCircle2, Lock, Skull, Users } from 'lucide-react';
+
+type FilterType = 'ALL' | CharacterFate['statusAfterDoomsday'];
+
+export function CharacterFateLedger() {
+  const [filter, setFilter] = useState<FilterType>('ALL');
+
+  const fallenCount = CHARACTER_FATE_LEDGER.filter(
+    (c) => c.statusAfterDoomsday === 'FALLEN'
+  ).length;
+  const aliveCount = CHARACTER_FATE_LEDGER.filter(
+    (c) => c.statusAfterDoomsday === 'ALIVE'
+  ).length;
+  const trappedCount = CHARACTER_FATE_LEDGER.filter(
+    (c) => c.statusAfterDoomsday === 'TRAPPED'
+  ).length;
+
+  const visible =
+    filter === 'ALL'
+      ? CHARACTER_FATE_LEDGER
+      : CHARACTER_FATE_LEDGER.filter((c) => c.statusAfterDoomsday === filter);
+
+  const statusBadge = (status: CharacterFate['statusAfterDoomsday']) => {
+    if (status === 'FALLEN') {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-[#ED1D24]/18 border border-[#ED1D24]/40 text-[10px] font-bold tracking-wider text-[#ED1D24]">
+          <Skull className="w-3 h-3" />
+          FALLEN IN DOOMSDAY
+        </span>
+      );
+    }
+    if (status === 'TRAPPED') {
+      return (
+        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-[#F0B90B]/15 border border-[#F0B90B]/40 text-[10px] font-bold tracking-wider text-[#F0B90B]">
+          <Lock className="w-3 h-3" />
+          TRAPPED / CORRUPTED
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-[#2ECC71]/15 border border-[#2ECC71]/40 text-[10px] font-bold tracking-wider text-[#2ECC71]">
+        <CheckCircle2 className="w-3 h-3" />
+        ALIVE ON BATTLEWORLD
+      </span>
+    );
+  };
+
+  return (
+    <section id="fate-ledger" className="py-20 sm:py-28 md:py-36 bg-[#0A0507]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#ED1D24]/15 border border-[#ED1D24]/40 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#ED1D24] mb-4">
+              <Users className="w-3.5 h-3.5 stroke-[1.75]" />
+              Character Status &amp; Return Logic
+            </span>
+            <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[1.02] text-white mb-3">
+              Who Died, Who Survived &amp; Why They Return
+            </h2>
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+              Every character’s fate after <em>Avengers: Doomsday</em> and the exact MCU-lore logic
+              for their role or return in <em>Secret Wars</em>.
+            </p>
+          </div>
+
+          {/* Summary Counts */}
+          <div className="flex flex-wrap gap-2.5">
+            {(
+              [
+                { key: 'ALL', label: `All (${CHARACTER_FATE_LEDGER.length})` },
+                { key: 'ALIVE', label: `Alive (${aliveCount})` },
+                { key: 'FALLEN', label: `Fallen (${fallenCount})` },
+                { key: 'TRAPPED', label: `Trapped (${trappedCount})` },
+              ] as const
+            ).map((btn) => (
+              <button
+                key={btn.key}
+                onClick={() => setFilter(btn.key)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold border transition-all cursor-pointer min-h-[44px] ${
+                  filter === btn.key
+                    ? 'bg-[#ED1D24] border-[#ED1D24] text-white'
+                    : 'bg-[#140A0E] border-white/15 text-white/75 hover:border-white/35'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {visible.map((char) => (
+            <div key={char.id} className="bezel-outer reveal-up">
+              <div className="bezel-inner p-6 sm:p-7 h-full flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#F0B90B]">
+                      {char.universe}
+                    </span>
+                    {statusBadge(char.statusAfterDoomsday)}
+                  </div>
+
+                  <h3 className="font-display font-bold text-2xl text-white mb-4">
+                    {char.name}
+                  </h3>
+
+                  <div className="space-y-4 text-sm leading-relaxed">
+                    <div>
+                      <div className="text-[11px] uppercase tracking-[0.14em] font-bold text-white/50 mb-1">
+                        What Happened in Doomsday
+                      </div>
+                      <p className="text-white/80">{char.whatHappenedInDoomsday}</p>
+                    </div>
+
+                    <div className="rounded-xl p-4 bg-white/[0.03] border border-white/10">
+                      <div className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#F0B90B] mb-1">
+                        MCU Logic for Secret Wars
+                      </div>
+                      <p className="text-white/85">{char.mcuLogicForSecretWars}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/10">
+                  <div className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#ED1D24] mb-1">
+                    Role in Secret Wars
+                  </div>
+                  <p className="font-editorial italic text-lg text-white/95">
+                    {char.roleInSecretWars}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
