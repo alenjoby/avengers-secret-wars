@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
 import { MarvelLogo } from './MarvelLogo';
 
 interface MarvelIntroProps {
@@ -17,84 +18,110 @@ const INTRO_SCENES = [
 
 export function MarvelIntro({ onFinish }: MarvelIntroProps) {
   const [sceneIndex, setSceneIndex] = useState(0);
-  const [stage, setStage] = useState<'flip' | 'pan' | 'lockup' | 'fade'>('flip');
+  const [stage, setStage] = useState<'ready' | 'flip' | 'pan' | 'lockup' | 'fade'>('ready');
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+  const intervalsRef = useRef<Array<ReturnType<typeof setInterval>>>([]);
   const finishedRef = useRef(false);
 
+  const clearAllTimers = () => {
+    timersRef.current.forEach(clearTimeout);
+    intervalsRef.current.forEach(clearInterval);
+    timersRef.current = [];
+    intervalsRef.current = [];
+  };
+
+  const finishIntro = () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    clearAllTimers();
+    setStage('fade');
+    setTimeout(() => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      onFinish();
+    }, 850);
+  };
+
+  const startSequence = () => {
+    clearAllTimers();
+    setSceneIndex(0);
+    setStage('flip');
+
+    const fastFlip = setInterval(() => {
+      setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
+    }, 115);
+    intervalsRef.current.push(fastFlip);
+
+    const toPan = setTimeout(() => {
+      clearInterval(fastFlip);
+      setStage('pan');
+      const slowPan = setInterval(() => {
+        setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
+      }, 2100);
+      intervalsRef.current.push(slowPan);
+    }, 9000);
+
+    const toLockup = setTimeout(() => {
+      setStage('lockup');
+    }, 24000);
+
+    const fallbackEnd = setTimeout(finishIntro, 38500);
+    timersRef.current.push(toPan, toLockup, fallbackEnd);
+  };
+
   useEffect(() => {
-    // Preload all intro images immediately for instant frame transitions
+    // Preload all 7 frames immediately for zero-lag transitions on mobile & desktop
     INTRO_SCENES.forEach((s) => {
       const img = new Image();
       img.src = s.src;
     });
 
-    const finishIntro = () => {
-      if (finishedRef.current) return;
-      finishedRef.current = true;
-      setStage('fade');
-      setTimeout(() => {
-        if (audioRef.current) {
-          audioRef.current.pause();
-          audioRef.current.currentTime = 0;
-        }
-        onFinish();
-      }, 900);
-    };
-
     const audio = new Audio('/avengers-secret-wars/audio/marvel-intro.mp3');
     audio.preload = 'auto';
-    audio.volume = 0.9;
+    audio.volume = 0.95;
     audioRef.current = audio;
 
     audio.addEventListener('ended', finishIntro);
 
-    const tryPlay = () => {
-      audio.play().catch(() => {});
-    };
-
-    tryPlay();
-
-    const unlockSilently = () => {
-      if (audio.paused && !finishedRef.current) {
-        tryPlay();
-      }
-    };
-    window.addEventListener('pointerdown', unlockSilently, { once: true });
-    window.addEventListener('keydown', unlockSilently, { once: true });
-
-    const fastFlip = setInterval(() => {
-      setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
-    }, 115);
-
-    let slowPan: ReturnType<typeof setInterval> | null = null;
-
-    const toPan = setTimeout(() => {
-      clearInterval(fastFlip);
-      setStage('pan');
-      slowPan = setInterval(() => {
-        setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
-      }, 2100);
-    }, 9000);
-
-    const toLockup = setTimeout(() => {
-      if (slowPan) clearInterval(slowPan);
-      setStage('lockup');
-    }, 24000);
-
-    const fallbackEnd = setTimeout(finishIntro, 38200);
+    // Attempt immediate unmuted playback; if browser permits it, visuals & audio start together at 0.00s
+    audio
+      .play()
+      .then(() => {
+        startSequence();
+      })
+      .catch(() => {
+        // Mobile Safari/Chrome blocks unmuted audio until first user gesture; stay on 'ready' curtain
+        setStage('ready');
+      });
 
     return () => {
-      window.removeEventListener('pointerdown', unlockSilently);
-      window.removeEventListener('keydown', unlockSilently);
+      clearAllTimers();
       audio.removeEventListener('ended', finishIntro);
       audio.pause();
-      clearInterval(fastFlip);
-      if (slowPan) clearInterval(slowPan);
-      clearTimeout(toPan);
-      clearTimeout(toLockup);
-      clearTimeout(fallbackEnd);
     };
-  }, [onFinish]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleManualStart = () => {
+    const audio = audioRef.current;
+    if (!audio) {
+      startSequence();
+      return;
+    }
+    audio.currentTime = 0;
+    audio
+      .play()
+      .then(() => {
+        startSequence();
+      })
+      .catch(() => {
+        startSequence();
+      });
+  };
 
   const currentScene = INTRO_SCENES[sceneIndex];
 
@@ -109,25 +136,30 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#ED1D24] overflow-hidden transition-opacity duration-900 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#ED1D24] overflow-hidden transition-opacity duration-850 ease-[cubic-bezier(0.32,0.72,0,1)] ${
         stage === 'fade' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <img
-        key={currentScene.src}
-        src={currentScene.src}
-        alt=""
-        className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply transition-all duration-[2000ms] ease-out ${cameraTransform} ${
-          stage === 'flip' ? 'opacity-50' : stage === 'pan' ? 'opacity-55' : 'opacity-20'
-        }`}
-      />
+      {/* Dynamic Camera-Pan Scene Layer */}
+      {stage !== 'ready' && (
+        <img
+          key={currentScene.src}
+          src={currentScene.src}
+          alt=""
+          className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply transition-all duration-[2000ms] ease-out ${cameraTransform} ${
+            stage === 'flip' ? 'opacity-50' : stage === 'pan' ? 'opacity-55' : 'opacity-20'
+          }`}
+        />
+      )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-[#5C0307]/95 via-transparent to-[#5C0307]/90" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(40,0,4,0.85)_100%)]" />
 
       <div
         className={`relative z-10 text-center px-6 select-none transition-all duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          stage === 'flip'
+          stage === 'ready'
+            ? 'scale-100 opacity-100'
+            : stage === 'flip'
             ? 'scale-125 opacity-40 blur-[2px]'
             : stage === 'pan'
             ? 'scale-110 opacity-80 blur-0'
@@ -136,13 +168,25 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
       >
         <MarvelLogo size="lg" showStudios />
 
-        <div
-          className={`mt-6 font-display font-bold text-xs sm:text-base tracking-[0.38em] text-[#F0B90B] uppercase transition-all duration-1000 ${
-            stage === 'lockup' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
-          AVENGERS: SECRET WARS
-        </div>
+        {stage === 'ready' ? (
+          <div className="mt-8">
+            <button
+              onClick={handleManualStart}
+              className="inline-flex items-center gap-3 rounded-full bg-white text-[#ED1D24] hover:bg-[#F0B90B] hover:text-[#0A0507] px-7 py-3.5 text-sm font-display font-extrabold tracking-wider uppercase shadow-[0_16px_45px_rgba(0,0,0,0.45)] transition-all cursor-pointer min-h-[48px]"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              Enter Secret Wars
+            </button>
+          </div>
+        ) : (
+          <div
+            className={`mt-6 font-display font-bold text-xs sm:text-base tracking-[0.38em] text-[#F0B90B] uppercase transition-all duration-1000 ${
+              stage === 'lockup' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            AVENGERS: SECRET WARS
+          </div>
+        )}
       </div>
 
       {stage === 'pan' && (
@@ -152,14 +196,7 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
       )}
 
       <button
-        onClick={() => {
-          finishedRef.current = true;
-          if (audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.currentTime = 0;
-          }
-          onFinish();
-        }}
+        onClick={finishIntro}
         className="absolute bottom-8 right-6 sm:bottom-10 sm:right-10 z-20 rounded-full px-5 py-2.5 bg-black/45 hover:bg-black/65 border border-white/30 text-xs font-semibold tracking-wider text-white uppercase cursor-pointer min-h-[44px]"
       >
         Skip Intro
