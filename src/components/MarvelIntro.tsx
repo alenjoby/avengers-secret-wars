@@ -41,9 +41,9 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
         audioRef.current.pause();
         audioRef.current.currentTime = 0;
       }
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      window.scrollTo(0, 0);
       onFinish();
-    }, 850);
+    }, 800);
   };
 
   const startSequence = () => {
@@ -51,30 +51,40 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
     setSceneIndex(0);
     setStage('flip');
 
+    // Phase 1 (0s - 8s): Rapid comic-book page flips
     const fastFlip = setInterval(() => {
       setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
     }, 115);
     intervalsRef.current.push(fastFlip);
 
+    // Phase 2 (8s - 24.5s): Non-repeating slow camera pan through all 7 unique artworks
     const toPan = setTimeout(() => {
       clearInterval(fastFlip);
       setStage('pan');
+      setSceneIndex(0);
+      let step = 0;
       const slowPan = setInterval(() => {
-        setSceneIndex((prev) => (prev + 1) % INTRO_SCENES.length);
-      }, 2100);
+        step += 1;
+        if (step < INTRO_SCENES.length) {
+          setSceneIndex(step);
+        } else {
+          clearInterval(slowPan);
+        }
+      }, 2350);
       intervalsRef.current.push(slowPan);
-    }, 9000);
+    }, 8000);
 
+    // Phase 3 (24.5s - 33.4s): Marvel Studios + Avengers: Secret Wars lockup
     const toLockup = setTimeout(() => {
       setStage('lockup');
-    }, 24000);
+    }, 24500);
 
-    const fallbackEnd = setTimeout(finishIntro, 38500);
+    // Guaranteed transition to Hero right as 33.47s trimmed audio ends
+    const fallbackEnd = setTimeout(finishIntro, 33600);
     timersRef.current.push(toPan, toLockup, fallbackEnd);
   };
 
   useEffect(() => {
-    // Preload all 7 frames immediately for zero-lag transitions on mobile & desktop
     INTRO_SCENES.forEach((s) => {
       const img = new Image();
       img.src = s.src;
@@ -87,14 +97,12 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
 
     audio.addEventListener('ended', finishIntro);
 
-    // Attempt immediate unmuted playback; if browser permits it, visuals & audio start together at 0.00s
     audio
       .play()
       .then(() => {
         startSequence();
       })
       .catch(() => {
-        // Mobile Safari/Chrome blocks unmuted audio until first user gesture; stay on 'ready' curtain
         setStage('ready');
       });
 
@@ -136,17 +144,16 @@ export function MarvelIntro({ onFinish }: MarvelIntroProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#ED1D24] overflow-hidden transition-opacity duration-850 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#ED1D24] overflow-hidden transition-opacity duration-800 ease-[cubic-bezier(0.32,0.72,0,1)] ${
         stage === 'fade' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Dynamic Camera-Pan Scene Layer */}
       {stage !== 'ready' && (
         <img
           key={currentScene.src}
           src={currentScene.src}
           alt=""
-          className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply transition-all duration-[2000ms] ease-out ${cameraTransform} ${
+          className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply transition-all duration-[2200ms] ease-out ${cameraTransform} ${
             stage === 'flip' ? 'opacity-50' : stage === 'pan' ? 'opacity-55' : 'opacity-20'
           }`}
         />
