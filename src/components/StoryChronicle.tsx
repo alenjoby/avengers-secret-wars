@@ -7,27 +7,26 @@ interface StoryChronicleProps {
 
 const CHAPTER_CHARACTER_REFS: Record<string, Array<{ id: string; label: string }>> = {
   'chapter-1': [
-    { id: 'tony-variant', label: 'Tony Stark (Life-Raft)' },
-    { id: 'strange', label: 'Sheriff Strange' },
-    { id: 'reed-sue', label: 'Reed & Sue' },
+    { id: 'tony-variant', label: 'Tony Stark (Escape Pod)' },
+    { id: 'tom-spiderman', label: 'Tom Holland Spider-Man' },
+    { id: 'strange-wanda', label: 'Strange, Wanda & Stasis Heroes' },
   ],
   'chapter-2': [
-    { id: 'steve-rogers', label: 'Gladiator Steve Rogers' },
-    { id: 'tobey-andrew', label: 'Three Spider-Men' },
-    { id: 'wolverine-scott', label: 'Wolverine & Scott Lang' },
+    { id: 'steve-rogers', label: 'Gladiator "Nomad" Steve' },
+    { id: 'reed-sue', label: 'Brainwashed Fantastic Four' },
+    { id: 'wolverine-deadpool', label: 'Wolverine & Deadpool' },
   ],
   'chapter-3': [
     { id: 'thor', label: 'Thor (Valhalla Return)' },
-    { id: 'sentry', label: 'The Sentry (Freed)' },
-    { id: 'wolverine-scott', label: 'Scott Lang Pym Breach' },
+    { id: 'strange-wanda', label: 'Wanda vs. Latverian Witches' },
   ],
   'chapter-4': [
     { id: 'reed-sue', label: 'Reed Richards vs. Doom' },
     { id: 'tony-variant', label: 'Tony Stark Variant' },
   ],
   'chapter-5': [
-    { id: 'tony-variant', label: 'Tony Stark Sacrifice' },
-    { id: 'xavier-magneto', label: 'Reborn X-Men Legacy' },
+    { id: 'scott-lang', label: 'Scott Lang (Fallen Hero)' },
+    { id: 'xavier-magneto-loki', label: 'Loki & X-Men Legacy' },
   ],
 };
 

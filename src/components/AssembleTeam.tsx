@@ -10,13 +10,13 @@ interface HeroPick {
 
 const STRIKE_ROSTER: HeroPick[] = [
   { id: 'tony', name: 'Tony Stark Variant', specialty: 'Biometric Castle Breach', roleTag: 'Tech' },
-  { id: 'steve', name: 'Gladiator Steve', specialty: 'Frontline Command', roleTag: 'Leader' },
-  { id: 'thor', name: 'Thor (Valhalla)', specialty: 'Thor Corps Fracture', roleTag: 'Cosmic' },
+  { id: 'steve', name: 'Nomad Steve Rogers', specialty: 'Arena Breakout & Command', roleTag: 'Leader' },
+  { id: 'thor', name: 'Thor (Valhalla)', specialty: 'Odinforce Lightning', roleTag: 'Cosmic' },
   { id: 'reed', name: 'Reed Richards', specialty: 'World Heart Rewrite', roleTag: 'Genius' },
-  { id: 'sue', name: 'Sue Storm', specialty: 'Sentry Mind Rescue', roleTag: 'Shield' },
-  { id: 'spidey', name: 'Three Spider-Men', specialty: 'Stealth & Web Grid', roleTag: 'Agility' },
-  { id: 'logan', name: 'Wolverine', specialty: 'Savage Land Stampede', roleTag: 'Brawler' },
-  { id: 'scott', name: 'Scott Lang', specialty: 'Pym-Particle Infiltration', roleTag: 'Stealth' },
+  { id: 'wanda', name: 'Wanda Maximoff', specialty: 'Break Mind-Wipes & Witches', roleTag: 'Chaos' },
+  { id: 'spidey', name: 'Tom’s Spider-Man', specialty: 'Vault Rescue & Agility', roleTag: 'Agility' },
+  { id: 'logan', name: 'Wolverine & Deadpool', specialty: 'Red Hulk Cavalry', roleTag: 'Brawler' },
+  { id: 'strange', name: 'Doctor Strange', specialty: 'Portal & Sanctum Breach', roleTag: 'Mystic' },
 ];
 
 export function AssembleTeam() {
@@ -41,8 +41,8 @@ export function AssembleTeam() {
     if (has('tony') && has('reed') && has('thor') && has('steve')) {
       return 'Canon Endgame Squad: Tony bypasses Doom’s biometrics, Steve & Thor shatter the Thor Corps, and Reed rewrites the World Heart.';
     }
-    if (has('sue') && has('logan') && has('spidey')) {
-      return 'Assault & Rescue Squad: Wolverine leads the Savage Land charge while Sue frees The Sentry and the Spider-Men secure Castle Doom’s vaults.';
+    if (has('wanda') && has('logan') && has('spidey')) {
+      return 'Assault & Rescue Squad: Wanda breaks Doom’s mind-wipe on the Fantastic Four while Wolverine leads the Red Hulk charge and Spider-Man clears the vaults.';
     }
     return `Custom Strike Team (${chosen
       .map((c) => c.roleTag)
