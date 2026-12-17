@@ -6,9 +6,12 @@ import { MarvelIntro } from './components/MarvelIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DoomsdayRecap } from './components/DoomsdayRecap';
+import { MultiverseTimeline } from './components/MultiverseTimeline';
 import { CharacterFateLedger } from './components/CharacterFateLedger';
 import { DoomControlTree } from './components/DoomControlTree';
 import { BattleworldShowcase } from './components/BattleworldShowcase';
+import { ArtifactVault } from './components/ArtifactVault';
+import { AssembleTeam } from './components/AssembleTeam';
 import { StoryChronicle } from './components/StoryChronicle';
 import { RealitySlider } from './components/RealitySlider';
 import { EasterEggsSection } from './components/EasterEggsSection';
@@ -74,9 +77,12 @@ export function App() {
           onReplayIntro={() => setShowIntro(true)}
         />
         <DoomsdayRecap />
+        <MultiverseTimeline />
         <CharacterFateLedger />
         <DoomControlTree />
         <BattleworldShowcase />
+        <ArtifactVault />
+        <AssembleTeam />
         <StoryChronicle
           onJumpToFate={(charId) => scrollTo(charId ? `fate-${charId}` : 'fate-ledger')}
         />
