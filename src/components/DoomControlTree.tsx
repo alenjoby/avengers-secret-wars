@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { DOOM_CONTROL_TREE, type DoomControlNode } from '../data/secretWarsData';
-import { Crown, Flame, Sparkles } from 'lucide-react';
+import { Flame, Sparkles } from 'lucide-react';
 
 export function DoomControlTree() {
   const [selectedId, setSelectedId] = useState<string>('doom');
@@ -23,11 +23,10 @@ export function DoomControlTree() {
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
-    // On mobile/tablet, smoothly scroll the tapped character's dossier into view
     if (window.innerWidth < 1024 && dossierRef.current) {
       setTimeout(() => {
         dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 60);
+      }, 50);
     }
   };
 
@@ -39,134 +38,124 @@ export function DoomControlTree() {
       <button
         key={node.id}
         onClick={() => handleSelect(node.id)}
-        className={`w-full text-left rounded-2xl p-4 border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer min-h-[44px] ${
+        className={`w-full text-left p-4 border transition-colors cursor-pointer min-h-[44px] ${
           isSelected
             ? broken
-              ? 'bg-[#ED1D24]/18 border-[#ED1D24] shadow-[0_0_28px_rgba(237,29,36,0.28)]'
-              : 'bg-[#2ECC71]/14 border-[#2ECC71] shadow-[0_0_28px_rgba(46,204,113,0.22)]'
-            : 'bg-[#140A0E] border-white/12 hover:border-white/30'
+              ? 'bg-[#E62429]/15 border-[#E62429]'
+              : 'bg-[#19A958]/12 border-[#19A958]'
+            : 'bg-[#0D0D11] border-white/12 hover:border-white/35'
         }`}
       >
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F0B90B]">
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <span className="text-[10px] uppercase tracking-[0.16em] font-bold text-[#D4AF37]">
             {node.domain}
           </span>
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold shrink-0 ${
-              broken ? 'bg-[#ED1D24]/25 text-[#ED1D24]' : 'bg-[#2ECC71]/18 text-[#2ECC71]'
+            className={`text-[11px] font-bold tabular-nums ${
+              broken ? 'text-[#E62429]' : 'text-[#19A958]'
             }`}
           >
-            {pct}% Control
+            {pct}%
           </span>
         </div>
-        <div className="font-display font-bold text-base sm:text-lg text-white">{node.name}</div>
-        <div className="text-xs text-white/65 mt-0.5">{node.role}</div>
+        <div className="font-poster text-2xl leading-none text-white">{node.name}</div>
+        <div className="text-xs text-white/55 mt-1">{node.role}</div>
       </button>
     );
   };
 
   return (
-    <section id="doom-tree" className="py-20 sm:py-28 md:py-36 bg-[#10070B]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#2ECC71]/12 border border-[#2ECC71]/35 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2ECC71] mb-4">
-              <Crown className="w-3.5 h-3.5 stroke-[1.75]" />
-              Part 03 · The Doom Control Tree
-            </span>
-            <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[1.02] text-white mb-3">
-              Who Is Under Doom’s Control
+    <section id="doom-tree" className="py-20 sm:py-28 md:py-36 bg-[#060608] border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/12 mb-12 reveal-up">
+          <div>
+            <div className="text-xs uppercase tracking-[0.26em] font-bold text-[#19A958] mb-3">
+              Part 03 · Hierarchy of Battleworld
+            </div>
+            <h2 className="font-poster text-[clamp(3rem,7vw,5.5rem)] leading-[0.88] uppercase text-[#F4F1EA]">
+              The Doom Control Tree
             </h2>
-            <p className="text-sm sm:text-base text-white/75">
-              Tap any character in Doom’s hierarchy to read how he holds power over them—and how
-              they break free in <em>Secret Wars</em>.
-            </p>
           </div>
 
           <button
             onClick={() => setBroken(!broken)}
-            className={`self-start lg:self-auto inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-xs font-semibold tracking-wide border transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer min-h-[44px] ${
+            className={`self-start lg:self-auto inline-flex items-center gap-2.5 px-5 py-3 text-xs uppercase tracking-[0.16em] font-bold border transition-colors cursor-pointer min-h-[44px] ${
               broken
-                ? 'bg-[#ED1D24] border-[#ED1D24] text-white shadow-[0_8px_25px_rgba(237,29,36,0.35)]'
-                : 'bg-white/6 border-white/18 text-[#F0B90B] hover:border-[#F0B90B]'
+                ? 'bg-[#E62429] border-[#E62429] text-white'
+                : 'bg-transparent border-white/25 text-[#D4AF37] hover:border-[#D4AF37]'
             }`}
           >
-            <Flame className="w-4 h-4 stroke-[1.75]" />
-            {broken ? 'Reset to Battleworld Start' : 'See What Happens When Control Breaks'}
+            <Flame className="w-4 h-4" />
+            {broken ? 'Reset to Battleworld Start' : 'Simulate Control Fracture'}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Visual Tree */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5 reveal-up">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-4 reveal-up">
             <div className="max-w-sm mx-auto">{emperor.map(renderNode)}</div>
-
             <div className="flex justify-center">
-              <div className={`w-px h-6 ${broken ? 'bg-[#ED1D24]' : 'bg-[#2ECC71]/60'}`} />
+              <div className={`w-px h-6 ${broken ? 'bg-[#E62429]' : 'bg-[#19A958]/60'}`} />
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {innerCircle.map(renderNode)}
             </div>
-
             <div className="flex justify-center">
-              <div className={`w-px h-6 ${broken ? 'bg-[#ED1D24]/80' : 'bg-[#F0B90B]/50'}`} />
+              <div className={`w-px h-6 ${broken ? 'bg-[#E62429]' : 'bg-[#D4AF37]/50'}`} />
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {domainRulers.map(renderNode)}
             </div>
           </div>
 
-          {/* Right: Double-Bezel Detail Card */}
-          <div ref={dossierRef} className="lg:col-span-5 lg:sticky lg:top-28 bezel-outer reveal-up">
-            <div className="bezel-inner p-6 sm:p-8">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#F0B90B]">
-                  Character Dossier
-                </span>
-                <span
-                  className={`text-xs font-bold ${broken ? 'text-[#ED1D24]' : 'text-[#2ECC71]'}`}
-                >
-                  {getPct(selected)}% Under Doom
-                </span>
+          <div
+            ref={dossierRef}
+            className={`lg:col-span-5 lg:sticky lg:top-24 p-7 sm:p-9 bg-[#0D0D11] border-l-4 ${
+              broken ? 'border-[#E62429]' : 'border-[#19A958]'
+            } reveal-up`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#D4AF37]">
+                Hierarchy Dossier
+              </span>
+              <span className={`text-xs font-bold ${broken ? 'text-[#E62429]' : 'text-[#19A958]'}`}>
+                {getPct(selected)}% Control
+              </span>
+            </div>
+
+            <h3 className="font-poster text-4xl sm:text-5xl leading-none text-white mb-1">
+              {selected.name}
+            </h3>
+            <p className="font-editorial italic text-xl text-[#D4AF37] mb-6">
+              {selected.role} · {selected.domain}
+            </p>
+
+            <div className="h-[3px] w-full bg-white/10 mb-7">
+              <div
+                className={`h-full transition-all duration-500 ${
+                  broken ? 'bg-[#E62429]' : 'bg-[#19A958]'
+                }`}
+                style={{ width: `${getPct(selected)}%` }}
+              />
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <div className="text-[11px] uppercase tracking-[0.18em] font-bold text-white/45 mb-1.5">
+                  How Doom Controls Them
+                </div>
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                  {selected.howDoomControlsThem}
+                </p>
               </div>
 
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-1">
-                {selected.name}
-              </h3>
-              <p className="font-editorial italic text-lg sm:text-xl text-[#F0B90B] mb-6">
-                {selected.role} · {selected.domain}
-              </p>
-
-              <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden mb-7">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                    broken ? 'bg-[#ED1D24]' : 'bg-[#2ECC71]'
-                  }`}
-                  style={{ width: `${getPct(selected)}%` }}
-                />
-              </div>
-
-              <div className="space-y-5">
-                <div>
-                  <h4 className="text-xs uppercase tracking-[0.15em] font-semibold text-white/55 mb-1.5">
-                    How Doom Controls Them
-                  </h4>
-                  <p className="text-sm text-white/85 leading-relaxed">
-                    {selected.howDoomControlsThem}
-                  </p>
+              <div className="pt-5 border-t border-white/10">
+                <div className="text-[11px] uppercase tracking-[0.18em] font-bold text-[#E62429] mb-1.5 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  How They Break Free
                 </div>
-
-                <div className="rounded-2xl p-4 bg-[#ED1D24]/12 border border-[#ED1D24]/30">
-                  <h4 className="text-xs uppercase tracking-[0.15em] font-semibold text-[#ED1D24] mb-1.5 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" />
-                    How They Break Free in Secret Wars
-                  </h4>
-                  <p className="text-sm text-white/90 leading-relaxed">
-                    {selected.howTheyBreakFree}
-                  </p>
-                </div>
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                  {selected.howTheyBreakFree}
+                </p>
               </div>
             </div>
           </div>

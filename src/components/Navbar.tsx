@@ -5,11 +5,11 @@ interface NavbarProps {
 }
 
 const LINKS = [
-  { id: 'doomsday', label: '01 · Doomsday' },
-  { id: 'fate-ledger', label: '02 · Hero Status' },
-  { id: 'doom-tree', label: '03 · Doom Tree' },
-  { id: 'battleworld', label: '04 · Battleworld' },
-  { id: 'story', label: '05 · The Story' },
+  { id: 'doomsday', label: 'Doomsday' },
+  { id: 'fate-ledger', label: 'Hero Status' },
+  { id: 'doom-tree', label: 'Doom Tree' },
+  { id: 'battleworld', label: 'Battleworld' },
+  { id: 'story', label: 'The Story' },
   { id: 'dedication', label: 'Alen Joby' },
 ];
 
@@ -33,79 +33,75 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-4 sm:top-5 left-0 right-0 z-40 px-3 sm:px-4 pointer-events-none">
-        <div className="mx-auto w-full max-w-5xl pointer-events-auto rounded-full bg-[#140A0E]/85 backdrop-blur-2xl border border-white/12 px-3.5 sm:px-6 py-2 flex items-center justify-between gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#060608]/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
           <button
             onClick={() => handleLink('hero')}
-            className="flex items-center gap-2.5 cursor-pointer group min-h-[40px]"
+            className="flex items-center gap-3 cursor-pointer min-h-[40px]"
           >
-            <span className="marvel-box px-2.5 py-1 rounded text-xs tracking-tighter">
+            <span className="bg-[#E62429] text-white font-poster text-xl leading-none px-2.5 py-0.5 tracking-wider">
               MARVEL
             </span>
-            <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-white">
+            <span className="font-poster text-lg tracking-[0.14em] text-[#F4F1EA]">
               SECRET WARS
             </span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-5">
+          <nav className="hidden lg:flex items-center gap-7">
             {LINKS.map((link) => (
               <button
                 key={link.id}
                 onClick={() => handleLink(link.id)}
-                className="text-xs font-medium text-white/75 hover:text-[#F0B90B] transition-colors duration-300 cursor-pointer"
+                className="text-xs uppercase tracking-[0.18em] font-medium text-[#F4F1EA]/65 hover:text-white transition-colors cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
           </nav>
 
-          {/* Mobile Hamburger Morph */}
+          {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
-            className="lg:hidden relative w-11 h-11 rounded-full bg-[#ED1D24]/20 border border-[#ED1D24]/45 flex items-center justify-center cursor-pointer"
+            className="lg:hidden relative w-10 h-10 flex items-center justify-center cursor-pointer"
           >
             <span
-              className={`absolute w-4 h-[2px] bg-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`absolute w-5 h-[1.5px] bg-white transition-all duration-400 ${
                 menuOpen ? 'rotate-45 translate-y-0' : '-translate-y-1.5'
               }`}
             />
             <span
-              className={`absolute w-4 h-[2px] bg-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`absolute w-5 h-[1.5px] bg-white transition-all duration-400 ${
                 menuOpen ? '-rotate-45 translate-y-0' : 'translate-y-1.5'
               }`}
             />
           </button>
 
-          {/* Desktop Progress Pill */}
-          <div className="hidden lg:flex items-center gap-2">
-            <div className="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#ED1D24] to-[#F0B90B] transition-all duration-150"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <span className="text-[11px] font-semibold text-white/70 tabular-nums">
-              {Math.round(progress)}%
-            </span>
+          <div className="hidden lg:block text-[11px] tracking-[0.2em] text-[#F4F1EA]/50 tabular-nums">
+            {Math.round(progress)}% READ
           </div>
+        </div>
+
+        {/* Hairline Theater Progress Bar */}
+        <div className="h-[2px] w-full bg-white/5">
+          <div
+            className="h-full bg-[#E62429] transition-all duration-150"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </header>
 
       {/* Mobile Fullscreen Overlay */}
       <div
-        className={`fixed inset-0 z-30 bg-[#0A0507]/95 backdrop-blur-3xl flex flex-col items-center justify-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
+        className={`fixed inset-0 z-30 bg-[#060608]/98 flex flex-col items-center justify-center gap-6 transition-opacity duration-400 lg:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {LINKS.map((link, idx) => (
+        {LINKS.map((link) => (
           <button
             key={link.id}
             onClick={() => handleLink(link.id)}
-            style={{ transitionDelay: menuOpen ? `${idx * 55}ms` : '0ms' }}
-            className={`font-display text-2xl sm:text-3xl font-bold text-white hover:text-[#ED1D24] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer min-h-[44px] ${
-              menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-            }`}
+            className="font-poster text-4xl tracking-wider text-white hover:text-[#E62429] transition-colors cursor-pointer min-h-[44px]"
           >
             {link.label}
           </button>

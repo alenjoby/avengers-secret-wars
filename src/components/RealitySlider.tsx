@@ -14,70 +14,63 @@ export function RealitySlider() {
   };
 
   return (
-    <section className="py-20 md:py-32 bg-[#0A0507]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        <div className="max-w-3xl mb-10 reveal-up">
-          <span className="inline-block rounded-full px-3.5 py-1 bg-[#ED1D24]/15 border border-[#ED1D24]/40 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#ED1D24] mb-4">
-            Interactive Multiverse Reset
-          </span>
-          <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.6rem)] leading-[1.02] text-white mb-3">
-            Drag to Reset the Multiverse
-          </h2>
-          <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-            Slide left or right to compare God Emperor Doom’s fractured{' '}
-            <strong className="text-white">Battleworld</strong> against the unified{' '}
-            <strong className="text-[#F0B90B]">Sacred Dawn</strong> at the end of{' '}
-            <em>Secret Wars</em>.
+    <section className="py-20 sm:py-28 bg-[#060608] border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
+          <div>
+            <div className="text-xs uppercase tracking-[0.26em] font-bold text-[#E62429] mb-2">
+              Interactive Multiverse Reset
+            </div>
+            <h2 className="font-poster text-[clamp(2.8rem,6.5vw,5rem)] leading-[0.88] uppercase text-[#F4F1EA]">
+              Battleworld to Sacred Dawn
+            </h2>
+          </div>
+          <p className="text-sm text-white/65 max-w-md">
+            Drag the divider left or right to wipe away Doom’s fractured Battleworld and reveal the
+            reborn Prime Earth.
           </p>
         </div>
 
-        <div className="bezel-outer reveal-up">
-          <div className="bezel-inner overflow-hidden">
-            <div
-              ref={containerRef}
-              onMouseMove={(e) => {
-                if (e.buttons === 1) updateFromClientX(e.clientX);
-              }}
-              onClick={(e) => updateFromClientX(e.clientX)}
-              onTouchMove={(e) => {
-                if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
-              }}
-              className="relative h-64 sm:h-80 md:h-[460px] select-none cursor-ew-resize overflow-hidden touch-pan-y"
-            >
-              {/* After Image: The Sacred Dawn */}
-              <img
-                src="/avengers-secret-wars/images/sacred-dawn.jpg"
-                alt="The Reborn Prime Earth"
-                className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              />
-              <span className="absolute top-4 right-4 rounded-full px-3 py-1 bg-black/70 border border-[#F0B90B]/50 text-[11px] font-semibold text-[#F0B90B]">
-                AFTER · THE SACRED DAWN
-              </span>
+        <div
+          ref={containerRef}
+          onMouseMove={(e) => {
+            if (e.buttons === 1) updateFromClientX(e.clientX);
+          }}
+          onClick={(e) => updateFromClientX(e.clientX)}
+          onTouchMove={(e) => {
+            if (e.touches[0]) updateFromClientX(e.touches[0].clientX);
+          }}
+          className="relative h-64 sm:h-96 md:h-[480px] border border-white/15 select-none cursor-ew-resize overflow-hidden touch-pan-y reveal-up"
+        >
+          <img
+            src="/avengers-secret-wars/images/sacred-dawn.jpg"
+            alt="The Reborn Prime Earth"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
+          <span className="absolute top-4 right-4 px-3 py-1 bg-[#060608]/85 border border-[#D4AF37]/50 text-[11px] uppercase tracking-[0.18em] font-bold text-[#D4AF37]">
+            After · Sacred Dawn
+          </span>
 
-              {/* Before Image: Battleworld War (Clipped) */}
-              <div
-                className="absolute inset-0 overflow-hidden pointer-events-none"
-                style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-              >
-                <img
-                  src="/avengers-secret-wars/images/doomstadt-war.jpg"
-                  alt="Battleworld Under Doom"
-                  className="w-full h-full object-cover"
-                />
-                <span className="absolute top-4 left-4 rounded-full px-3 py-1 bg-[#ED1D24] text-[11px] font-bold text-white">
-                  BEFORE · BATTLEWORLD
-                </span>
-              </div>
+          <div
+            className="absolute inset-0 overflow-hidden pointer-events-none"
+            style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+          >
+            <img
+              src="/avengers-secret-wars/images/doomstadt-war.jpg"
+              alt="Battleworld Under Doom"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute top-4 left-4 px-3 py-1 bg-[#E62429] text-[11px] uppercase tracking-[0.18em] font-bold text-white">
+              Before · Battleworld
+            </span>
+          </div>
 
-              {/* Divider Line & Handle */}
-              <div
-                className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_20px_rgba(255,255,255,0.8)] pointer-events-none"
-                style={{ left: `${position}%` }}
-              >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#ED1D24] border-2 border-white flex items-center justify-center shadow-[0_8px_25px_rgba(0,0,0,0.6)]">
-                  <MoveHorizontal className="w-5 h-5 text-white" />
-                </div>
-              </div>
+          <div
+            className="absolute top-0 bottom-0 w-px bg-white pointer-events-none"
+            style={{ left: `${position}%` }}
+          >
+            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 bg-[#E62429] border border-white flex items-center justify-center">
+              <MoveHorizontal className="w-5 h-5 text-white" />
             </div>
           </div>
         </div>

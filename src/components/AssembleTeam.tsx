@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ShieldCheck, Swords } from 'lucide-react';
+import { Check, ShieldCheck } from 'lucide-react';
 
 interface HeroPick {
   id: string;
@@ -24,9 +24,7 @@ export function AssembleTeam() {
 
   const toggleHero = (id: string) => {
     if (selected.includes(id)) {
-      if (selected.length > 1) {
-        setSelected(selected.filter((x) => x !== id));
-      }
+      if (selected.length > 1) setSelected(selected.filter((x) => x !== id));
       return;
     }
     if (selected.length < 4) {
@@ -46,71 +44,61 @@ export function AssembleTeam() {
     if (has('sue') && has('logan') && has('spidey')) {
       return 'Assault & Rescue Squad: Wolverine leads the Savage Land charge while Sue frees The Sentry and the Spider-Men secure Castle Doom’s vaults.';
     }
-    return `Custom Battleworld Strike Team (${chosen
+    return `Custom Strike Team (${chosen
       .map((c) => c.roleTag)
       .join(' + ')}): Combines ${chosen.map((c) => c.specialty).join(', ')} to breach Doomstadt.`;
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#10070B] border-y border-white/8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        <div className="max-w-3xl mb-10 reveal-up">
-          <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#ED1D24]/15 border border-[#ED1D24]/40 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#ED1D24] mb-4">
-            <Swords className="w-3.5 h-3.5 stroke-[1.75]" />
-            Interactive Fan Mission
-          </span>
-          <h2 className="font-display font-bold text-[clamp(1.9rem,4.5vw,3.4rem)] leading-[1.05] text-white mb-3">
-            Assemble Your 4-Hero Doomstadt Squad
-          </h2>
-          <p className="text-sm sm:text-base text-white/75">
-            Pick up to 4 heroes to storm Castle Doom and see how their powers combine against God
-            Emperor Doom.
+    <section className="py-16 sm:py-24 bg-[#0D0D11] border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
+          <div>
+            <div className="text-xs uppercase tracking-[0.26em] font-bold text-[#E62429] mb-2">
+              Interactive Mission Builder
+            </div>
+            <h2 className="font-poster text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.88] uppercase text-[#F4F1EA]">
+              Assemble Your 4-Hero Squad
+            </h2>
+          </div>
+          <p className="text-sm text-white/60">
+            Select up to 4 heroes to storm Castle Doom.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7 reveal-up">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-white/12 mb-8 reveal-up">
           {STRIKE_ROSTER.map((hero) => {
             const active = selected.includes(hero.id);
             return (
               <button
                 key={hero.id}
                 onClick={() => toggleHero(hero.id)}
-                className={`text-left rounded-2xl p-4 border transition-all cursor-pointer min-h-[64px] ${
-                  active
-                    ? 'bg-[#ED1D24]/20 border-[#ED1D24] text-white shadow-[0_0_24px_rgba(237,29,36,0.22)]'
-                    : 'bg-[#140A0E] border-white/10 text-white/75 hover:border-white/30'
+                className={`text-left p-4 sm:p-5 border-r border-b border-white/12 transition-colors cursor-pointer min-h-[82px] ${
+                  active ? 'bg-[#E62429]/20 text-white' : 'bg-[#060608] text-white/70 hover:bg-white/[0.04]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="text-[10px] uppercase tracking-[0.16em] font-bold text-[#F0B90B]">
+                  <span className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#D4AF37]">
                     {hero.roleTag}
                   </span>
-                  {active && <Check className="w-3.5 h-3.5 text-[#2ECC71]" />}
+                  {active && <Check className="w-3.5 h-3.5 text-[#19A958]" />}
                 </div>
-                <div className="font-display font-bold text-sm sm:text-base text-white leading-tight">
+                <div className="font-poster text-xl sm:text-2xl leading-none text-white">
                   {hero.name}
                 </div>
-                <div className="text-[11px] text-white/55 mt-1">{hero.specialty}</div>
+                <div className="text-[11px] text-white/50 mt-1">{hero.specialty}</div>
               </button>
             );
           })}
         </div>
 
-        <div className="bezel-outer reveal-up">
-          <div className="bezel-inner p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <span className="w-10 h-10 rounded-xl bg-[#2ECC71]/15 border border-[#2ECC71]/35 flex items-center justify-center shrink-0 mt-0.5">
-                <ShieldCheck className="w-5 h-5 text-[#2ECC71]" />
-              </span>
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.18em] font-bold text-[#2ECC71] mb-1">
-                  Active Strike Strategy ({selected.length}/4 Selected)
-                </div>
-                <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                  {getSynergyVerdict()}
-                </p>
-              </div>
+        <div className="p-6 sm:p-8 bg-[#060608] border-l-4 border-[#19A958] flex items-start gap-4 reveal-up">
+          <ShieldCheck className="w-5 h-5 text-[#19A958] shrink-0 mt-1" />
+          <div>
+            <div className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#19A958] mb-1">
+              Active Strike Strategy ({selected.length}/4 Selected)
             </div>
+            <p className="text-base text-white/90 leading-relaxed">{getSynergyVerdict()}</p>
           </div>
         </div>
       </div>
