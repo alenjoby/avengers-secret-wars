@@ -72,7 +72,7 @@ export function DoomControlTree() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 bg-[#2ECC71]/12 border border-[#2ECC71]/35 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2ECC71] mb-4">
               <Crown className="w-3.5 h-3.5 stroke-[1.75]" />
-              Part 02 · The Doom Control Tree
+              Part 03 · The Doom Control Tree
             </span>
             <h2 className="font-display font-bold text-[clamp(2rem,5vw,3.8rem)] leading-[1.02] text-white mb-3">
               Who Is Under Doom’s Control

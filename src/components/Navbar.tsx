@@ -6,10 +6,10 @@ interface NavbarProps {
 
 const LINKS = [
   { id: 'doomsday', label: '01 · Doomsday' },
-  { id: 'doom-tree', label: '02 · Doom Tree' },
-  { id: 'story', label: '03 · Story' },
-  { id: 'fate-ledger', label: '04 · Fates' },
-  { id: 'battleworld', label: '05 · Battleworld' },
+  { id: 'fate-ledger', label: '02 · Hero Status' },
+  { id: 'doom-tree', label: '03 · Doom Tree' },
+  { id: 'battleworld', label: '04 · Battleworld' },
+  { id: 'story', label: '05 · The Story' },
   { id: 'dedication', label: 'Alen Joby' },
 ];
 

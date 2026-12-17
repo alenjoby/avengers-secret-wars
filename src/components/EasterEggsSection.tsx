@@ -92,9 +92,9 @@ export function EasterEggsSection() {
                     One New MCU Earth
                   </h4>
                   <p className="font-editorial italic text-lg sm:text-xl text-white/85 leading-relaxed">
-                    “The camera glides across a bright new Manhattan skyline—revealing Avengers
-                    Tower, the Baxter Building, and a newly opened Xavier’s School in Westchester,
-                    all sharing one sky for the very first time.”
+                    On the reborn Prime Earth, Avengers Tower, the Baxter Building, and a newly
+                    opened Xavier’s School in Westchester now exist in the same world for the very
+                    first time.
                   </p>
                 </div>
 
@@ -106,9 +106,9 @@ export function EasterEggsSection() {
                     A Shadow Beyond the Stars
                   </h4>
                   <p className="font-editorial italic text-lg sm:text-xl text-white/85 leading-relaxed">
-                    “At the edge of deep space, the rebirth of the unified universe sends a golden
-                    shockwave into the cosmos. A colossal silhouette eclipses a distant sun—and a
-                    silver herald whispers: ‘The worlds are whole again. And He is coming.’”
+                    At the edge of deep space, the birth of the unified universe awakens an ancient
+                    cosmic devourer—as a silver herald announces that the worlds are whole again,
+                    and He is coming.
                   </p>
                 </div>
               </div>
